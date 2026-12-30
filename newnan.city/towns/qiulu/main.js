@@ -2,28 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const root = document.documentElement;
 $('#year').textContent = new Date().getFullYear();
-
-function setTheme(dark) {
-  root.classList.toggle('dark', dark);
-  const label = dark ? '切换到日间模式' : '切换到夜间模式';
-  $('#theme').title = label;
-  $('#theme').setAttribute('aria-label', label);
-  $('#theme use').setAttribute('href', dark ? '#sun' : '#moon');
-}
-
-try {
-  setTheme(localStorage.getItem('qiulu-theme') === 'dark');
-} catch { /* Storage is optional for the standalone page. */ }
-
-$('#theme').onclick = () => {
-  const dark = !root.classList.contains('dark');
-  setTheme(dark);
-  try {
-    localStorage.setItem('qiulu-theme', dark ? 'dark' : 'light');
-  } catch { /* The current tab still has the chosen theme. */ }
-};
 
 let noticeTimer;
 async function copyText(value, label) {
@@ -37,54 +16,71 @@ async function copyText(value, label) {
   }
 }
 
-$('#copy-qq').onclick = () => copyText($('#qq-number').textContent, '群号');
+const qqNumber = $('#qq-number').textContent.trim();
+$('#copy-qq').onclick = () => copyText(qqNumber, '群号');
+// 官方邀请页始终是主入口。只有用户再次点击时，才用群号唤起手机 QQ。
+$('#join-qq').addEventListener('click', () => {
+  const app = $('#qq-app');
+  app.href = 'mqqapi://card/show_pslcard?src_type=internal&version=1&uin=' +
+    encodeURIComponent(qqNumber) + '&card_type=group&source=qrcode';
+  app.hidden = false;
+}, { once: true });
 $('#share-link').onclick = () => {
   const url = location.protocol === 'file:' ? $('link[rel="canonical"]').href + location.hash : location.href;
   copyText(url, '页面链接');
 };
 
-// Keep the directory and search entries in sync with the actual document.
-for (const block of all('.gallery-items a, #whyus li')) {
+// Reuse the home page's links in the directory and global search.
+for (const block of all('#whyus li')) {
   const link = document.createElement('a');
-  link.className = 'page-link';
   link.href = '#' + block.id;
-  link.textContent = block.dataset.photo || block.querySelector('h3').textContent;
-  $(block.dataset.photo ? '#photos' : '#districts').append(link);
+  link.textContent = block.querySelector('h3').textContent;
+  $('#districts').append(link);
 }
-for (const link of all('.related a')) {
-  if (link.matches('.database-links a:first-child') || link.getAttribute('href') === 'issues/2026-11.pdf') {
-    const header = document.createElement('div');
-    header.className = 'tree-heading';
-    header.textContent = link.closest('.database-links') ? '秋鹿数据库' : '图册与资料';
-    $('#tree').append(header);
+for (const nav of all('.tool-nav, .database-links, .foot-links nav')) {
+  const section = document.createElement('section');
+  const tool = nav.matches('.tool-nav');
+  const heading = document.createElement('h2');
+  heading.textContent = nav.getAttribute('aria-label');
+  section.append(heading);
+  for (const a of nav.querySelectorAll('a:not(.extra)')) {
+    if (!tool && a.hash === '#atlas') continue;
+    const item = a.cloneNode(tool);
+    if (!tool) item.textContent = (a.querySelector('strong') || a).textContent;
+    section.append(item);
   }
-  $('#tree').append(link.cloneNode(true));
+  $('#tree').append(section);
 }
 
-const narrow = matchMedia('(max-width: 760px)');
+const drawer = $('#sidebar');
 const toggle = $('#sidebar-toggle');
 const filter = $('#page-filter');
-
+const menu = $('.guide-menu');
 function showSidebar(open) {
-  const drawer = narrow.matches && open;
-  document.body.classList.toggle('drawer-open', drawer);
-  document.body.classList.toggle('sidebar-closed', !narrow.matches && !open);
+  menu.open = false;
+  document.body.classList.toggle('drawer-open', open);
   toggle.setAttribute('aria-expanded', String(open));
-  $('.workspace').inert = drawer;
-  $('#theme').inert = drawer;
-  if (drawer) $('.tree-root a').focus();
+  $('.workspace').inert = open;
+  drawer.inert = !open;
+  drawer.setAttribute('aria-hidden', String(!open));
+  if (open) $('#close-menu').focus();
+  else toggle.focus({preventScroll:true});
 }
-
-showSidebar(!narrow.matches);
-narrow.addEventListener('change', () => showSidebar(!narrow.matches));
-toggle.onclick = () => showSidebar(toggle.getAttribute('aria-expanded') === 'false');
-$('#backdrop').onclick = () => {
-  showSidebar(false);
-  toggle.focus();
-};
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && document.body.classList.contains('drawer-open')) {
-    $('#backdrop').click();
+toggle.onclick = () => showSidebar(true);
+$('#backdrop').onclick = $('#close-menu').onclick = () => showSidebar(false);
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+});
+document.addEventListener('focusin', e => {
+  if (!menu.contains(e.target)) menu.open = false;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!drawer.inert) showSidebar(false);
+    if (menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
   }
 });
 
@@ -92,7 +88,6 @@ function expand(button, open) {
   button.setAttribute('aria-expanded', String(open));
   document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
 }
-
 for (const button of all('.disclosure')) {
   button.onclick = () => expand(button, button.getAttribute('aria-expanded') !== 'true');
 }
@@ -100,10 +95,7 @@ for (const button of all('.disclosure')) {
 const treeLinks = all('#tree a');
 filter.oninput = () => {
   const term = filter.value.trim().toLowerCase();
-  expand($('.tree-root button'), true);
-  for (const link of treeLinks) {
-    link.hidden = !link.textContent.toLowerCase().includes(term);
-  }
+  for (const link of treeLinks) link.hidden = !matchesText(link.textContent + ' ' + link.title, term);
   for (const branch of all('.branch')) {
     const parent = branch.querySelector('a');
     const childMatch = !!branch.querySelector('.children a:not([hidden])');
@@ -114,20 +106,24 @@ filter.oninput = () => {
     parent.hidden = false;
     expand(branch.querySelector('button'), !!term && childMatch);
   }
-  for (const heading of all('.tree-heading')) heading.hidden = !!term;
-  $('#empty-tree').hidden = !!$('#tree > a:not([hidden]), #tree > .branch:not([hidden])');
+  for (const section of all('#tree section')) {
+    section.hidden = !section.querySelector(':scope > a:not([hidden]), .branch:not([hidden])');
+  }
+  $('#empty-tree').hidden = !!$('#tree section:not([hidden])');
 };
 
 const searchDialog = $('#search-dialog');
 const query = $('#query');
 const results = $('#results');
 const index = [];
-for (const link of [$('.tree-root a'), ...treeLinks, ...all('.portal a')]) {
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $('#search kbd').textContent = '⌘ K';
+for (const link of treeLinks) {
   const section = link.hash ? document.getElementById(link.hash.slice(1)) : null;
   const body = section && section !== document.body ? section.textContent : '';
   const title = link.dataset.photo || link.textContent.trim();
-  const text = [title, body, section?.dataset.category, link.title].join(' ').toLowerCase();
-  index.push({ link, title, text });
+  const detail = link.querySelector('.tool-mark') ? link.title.split(' · ')[1] : '';
+  const text = [title, body, link.title].join(' ').toLowerCase();
+  index.push({ link, title, text, detail });
 }
 
 function matchesText(value, input) {
@@ -138,7 +134,9 @@ function matchesText(value, input) {
 function search() {
   const term = query.value.trim().toLowerCase();
   results.replaceChildren();
-  const matches = term ? index.filter(item => matchesText(item.text, term)) : index.filter(item => item.link);
+  const matches = term ? index.filter(item => matchesText(item.text, term)) :
+    index.filter(item => item.link && ['#history','#atlas','#railway','#members','#regions','#rail','#shop','#banks','#issues'].includes(item.link.hash));
+  $('.search-heading').textContent = term ? '找到 ' + matches.length + ' 项结果' : '快捷访问';
   if (term) {
     const relevance = item => item.title.toLowerCase() === term ? 0 : matchesText(item.title, term) ? 1 : 2;
     matches.sort((a, b) => relevance(a) - relevance(b));
@@ -151,6 +149,8 @@ function search() {
     link.className = '';
     link.hidden = false;
     link.textContent = item.title;
+    const mark = item.link?.querySelector('.tool-mark');
+    if (mark) link.prepend(mark.cloneNode(true));
     if (item.detail) {
       const hint = document.createElement('small');
       hint.textContent = item.detail;
@@ -177,6 +177,7 @@ $('#search').onclick = () => {
   query.value = '';
   search();
   searchDialog.showModal();
+  query.focus();
 };
 query.oninput = search;
 query.onkeydown = event => {
@@ -187,72 +188,32 @@ searchDialog.onclick = event => {
   if (event.target === searchDialog || event.target.closest('a')) searchDialog.close();
 };
 
-// Gallery controls work on the same links that open the original WebP files.
-const gallery = $('.gallery-items');
-const category = $('#category');
-function setListMode(list) {
-  gallery.classList.toggle('list', list);
-  $('#grid-view').setAttribute('aria-pressed', String(!list));
-  $('#list-view').setAttribute('aria-pressed', String(list));
-}
-$('#grid-view').onclick = () => setListMode(false);
-$('#list-view').onclick = () => setListMode(true);
-$('#sort').onclick = () => {
-  gallery.append(...all('.gallery-items a').reverse());
-  $('#sort').setAttribute('aria-pressed', String($('#sort').getAttribute('aria-pressed') !== 'true'));
-};
-function filterGallery() {
-  for (const link of gallery.children) link.hidden = !link.dataset.category.includes(category.value);
-}
-category.onchange = filterGallery;
-
-function revealPhoto(hash) {
-  const target = document.getElementById(hash.slice(1));
-  if (!target?.hidden || !gallery.contains(target)) return;
-  category.value = '';
-  filterGallery();
-  target.scrollIntoView();
-}
-
 function updateSelection(hash) {
   const active = treeLinks.find(link => hash && link.hash === hash);
   for (const link of treeLinks) {
     if (link === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  let selected = hash || '#top';
+  if (['#intro','#news','#whyus','#transport','#joinus','#main'].includes(selected) ||
+      all('#districts a').some(a => a.hash === selected)) selected = '#top';
+  if (['#quick-title','#related-title','#portal-title','#shop','#banks','#issues'].includes(selected)) selected = '#quick-title';
+  for (const link of all('.primary > a, .guide-menu summary, .tool-nav a')) {
+    if ((link.hash || '#quick-title') === selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
 }
 
 
 const viewer = $('#viewer');
-let slides = [];
-let current = 0;
-
-function showSlide(offset) {
-  current = (current + offset + slides.length) % slides.length;
-  const slide = slides[current];
-  $('#viewer img').src = slide.href;
-  $('#viewer img').alt = slide.dataset.photo;
-  $('#viewer a').href = slide.href;
-  const count = slides.length > 1 ? (current + 1) + ' / ' + slides.length + '　' : '';
-  $('#photo-title').textContent = count + slide.dataset.photo;
-  $('#prev').hidden = $('#next').hidden = slides.length < 2;
-}
-
 function openViewer(link) {
-  slides = !link || gallery.contains(link) ? all('.gallery-items a:not([hidden])') : [link];
-  current = link ? slides.indexOf(link) : 0;
-  showSlide(0);
-  viewer.showModal();
+  $('#viewer img').src = link.href;
+  $('#viewer img').alt = link.dataset.photo;
+  $('#viewer a').href = link.href;
+  $('#photo-title').textContent = link.dataset.photo;
+  if (!viewer.open) viewer.showModal();
 }
-
-$('#present').onclick = $('#expand-gallery').onclick = () => openViewer();
 $('#dismiss').onclick = () => viewer.close();
-$('#prev').onclick = () => showSlide(-1);
-$('#next').onclick = () => showSlide(1);
-viewer.onkeydown = event => {
-  if (event.key === 'ArrowLeft') showSlide(-1);
-  if (event.key === 'ArrowRight') showSlide(1);
-};
 viewer.onclick = event => {
   if (event.target === viewer) viewer.close();
 };
@@ -260,8 +221,7 @@ viewer.onclick = event => {
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  if (narrow.matches && link.closest('#sidebar')) showSidebar(false);
-  if (link.hash && link.hash === location.hash && !link.dataset.photo) revealPhoto(link.hash);
+  if (link.closest('#sidebar')) showSidebar(false);
   if (link.dataset.photo) {
     event.preventDefault();
     openViewer(link);

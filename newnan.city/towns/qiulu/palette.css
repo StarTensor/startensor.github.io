@@ -1,0 +1,47 @@
+/* Shared by the city pages and the railway editor. */
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --sheet: #f6f8fb;
+  --panel: #f2f5f8;
+  --warm: #f6f8fb;
+  --ink: #161d27;
+  --title: #101620;
+  --secondary: #464f5d;
+  --muted: #616b79;
+  --soft: #606b7c;
+  --line: #e1e5eb;
+  --border: #ccd2dc;
+  --hover: #1428490a;
+  --brand: #174be4;
+  --accent: #174be4;
+  --link: #1345c9;
+  --hint: #eaf0ff;
+  --rose: #9a4718;
+  --selected: #fff0e5;
+  --shadow: 0 12px 34px #13213a1b, 0 2px 4px #13213a09;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Liberation Mono", Consolas, monospace;
+  font: 16px/1.72 "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #101317;
+  --sheet: #141921;
+  --panel: #1a202a;
+  --warm: #151a22;
+  --ink: #e8ecf2;
+  --title: #f5f8ff;
+  --secondary: #bdc6d4;
+  --muted: #a2afc1;
+  --soft: #a6b4c7;
+  --line: #2c3440;
+  --border: #3f4b5b;
+  --hover: #adc4ec12;
+  --accent: #87adff;
+  --link: #91b5ff;
+  --hint: #1a2d51;
+  --rose: #ffc39b;
+  --selected: #402918;
+  --shadow: 0 14px 48px #02050c55;
+}

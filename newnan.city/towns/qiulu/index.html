@@ -3,67 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="乘牛腩小镇 S6 城际到秋鹿站，探访秋鹿市的香雪、月海、汉堡和湾华四区。查阅秋鹿数据库的城市纪事、建设沿革、实测地图、轨交站序和《秋鹿月刊》。">
+  <meta name="description" content="乘牛腩小镇 S6 城际到秋鹿站，探访秋鹿市的香雪、月海、汉堡和湾华四区。查阅秋鹿纪事、成员介绍、区域介绍、轨交站序、银行网点和《秋鹿月刊》，用秋鹿地图定位，用秋鹿铁道绘制线网。">
   <link rel="canonical" href="https://startensor.github.io/newnan.city/towns/qiulu/">
-  <title>秋鹿市 | Qiulu City | 林深时见鹿，秋至而知归</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="archive.css">
-  <script src="archive-data.js" defer></script>
-  <script src="main.js" defer></script>
-  <script src="archive.js" defer></script>
-  <script src="atlas.js" defer></script>
+  <title>秋鹿市 | Qiulu City · 牛腩小镇</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="images/touch-icon.png?v=2">
+  <script src="theme.js?v=5"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="archive.css?v=9">
+  <script src="archive-data.js?v=9" defer></script>
+  <script src="main.js?v=7" defer></script>
+  <script src="model.js" defer></script>
+  <script src="archive.js?v=9" defer></script>
+  <script src="reader.js?v=3" defer></script>
+  <script src="chronicle.js" defer></script>
+  <script src="skin-data.js" defer></script>
+  <script src="skin.js" defer></script>
+  <script src="directory.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="mark-atlas" viewBox="0 0 96 96"><path fill-rule="evenodd" d="M28 27 23 22H12L1 11V0L15 14H21V0L30 9V17L40 27H56L66 17V9L75 0V14H81L95 0V11L84 22H73L68 27A32 32 0 0 1 70.63 73.37L48 96 25.37 73.37A32 32 0 0 1 28 27ZM48 36A15 15 0 1 0 48 66A15 15 0 1 0 48 36Z"/></symbol>
+    <symbol id="mark-railway" viewBox="0 0 96 96"><path fill-rule="evenodd" d="M28 27 23 22H12L1 11V0L15 14H21V0L30 9V17L40 27H56L66 17V9L75 0V14H81L95 0V11L84 22H73L68 27H72L82 37V66L72 76H66L86 96H71L65 90H31L25 96H10L30 76H24L14 66V37L24 27ZM28 37H68L72 41V54H24V41ZM23 60H36L43 67H30ZM73 60H60L53 67H66ZM43 76L36 83H60L53 76Z"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
-    <symbol id="brand" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="16" r="1" fill="currentColor"/></symbol>
-    <symbol id="projector" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="m7 21 3-5m7 5-3-5M10.5 7l4 2.5-4 2.5Z"/></symbol>
     <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.5 16.5 5 5"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15m0-10H4v15h15v-5"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h2v2H8zm6 0h2v2h-2zM8 14h2v2H8zm6 0h2v2h-2z" fill="currentColor"/></symbol>
-    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m0-5 7 7m6 11h5v-5m0 5-7-7"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-5 0h10"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11A8 8 0 0 1 10 3ZM17 2v5m-2.5-2.5h5M21 8v2m-1-1h2"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6.5-6.5L20 12l-6.5 6.5"/></symbol>
+    <symbol id="jump" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-11 0h11v11"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="pivot" viewBox="0 0 24 24"><path d="M4 9a8.6 8.6 0 1 1 1 9M4 3v6h6"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="focus-point" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <aside class="sidebar" id="sidebar" aria-label="页面目录">
-    <div class="filter">
-      <input type="search" id="page-filter" aria-label="快速筛选页面" placeholder="快速筛选页面" autocomplete="off">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录" aria-hidden="true" inert>
+    <div class="drawer-title">
+      <a href="#top" class="wordmark"><img class="emblem" src="images/qiulu.svg?v=2" width="37" height="37" alt=""><span>秋鹿市</span></a>
+      <button type="button" id="close-menu" class="round" aria-label="关闭目录"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-    <div class="tree-root">
-      <a href="#top" class="page-link">
-        <span class="town-icon" aria-hidden="true"></span>
-        <span class="truncate">秋鹿市 | Qiulu City | 林深时见鹿，秋至而知归</span>
-      </a>
-      <button class="disclosure" type="button" aria-label="展开或收起目录" aria-controls="tree" aria-expanded="true">
-        <svg aria-hidden="true"><use href="#chevron"/></svg>
-      </button>
+    <div class="filter"><svg aria-hidden="true"><use href="#glass"/></svg>
+      <input type="search" id="page-filter" aria-label="快速筛选页面" placeholder="筛选页面" autocomplete="off">
     </div>
     <nav id="tree" aria-label="页面导航">
-      <a class="page-link" href="#intro"><span aria-hidden="true">🦌</span>关于秋鹿</a>
-      <a class="page-link" href="#news"><span aria-hidden="true">📅</span>秋鹿近况</a>
-      <div class="branch">
-        <button class="disclosure" type="button" aria-label="展开或收起四区导览" aria-controls="districts" aria-expanded="false">
-          <svg aria-hidden="true"><use href="#chevron"/></svg>
-        </button>
-        <a class="page-link" href="#whyus"><span aria-hidden="true">🏡</span>四区导览</a>
-        <div id="districts" class="children" hidden></div>
-      </div>
-      <a class="page-link" href="#transport"><span aria-hidden="true">🚉</span>交通指南</a>
-      <div class="branch">
-        <button class="disclosure" type="button" aria-label="展开或收起秋鹿掠影" aria-controls="photos" aria-expanded="false">
-          <svg aria-hidden="true"><use href="#chevron"/></svg>
-        </button>
-        <a class="page-link" href="#gallery"><span aria-hidden="true">📷</span>秋鹿掠影</a>
-        <div id="photos" class="children" hidden></div>
-      </div>
-      <a class="page-link" href="#joinus"><span aria-hidden="true">🙋</span>加入秋鹿</a>
+      <section>
+        <h2>城市导览</h2>
+        <a href="#top">首页</a>
+        <a href="#news">城市动态</a>
+        <a href="#quick-title">资料索引</a>
+        <a href="#intro">关于秋鹿</a>
+        <div class="branch">
+          <a href="#whyus">四区导览</a>
+          <button class="disclosure round" type="button" aria-label="展开或收起四区导览" aria-controls="districts" aria-expanded="false"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <div id="districts" class="children" hidden></div>
+        </div>
+        <a href="#transport">交通指南</a>
+        <a href="#joinus">加入秋鹿</a>
+      </section>
     </nav>
     <p id="empty-tree" hidden>未找到相关页面</p>
   </aside>
@@ -71,302 +77,310 @@
 
   <div class="workspace">
     <header class="toolbar">
-      <button type="button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="切换目录" title="切换目录">
-        <svg aria-hidden="true"><use href="#menu"/></svg>
-      </button>
-      <a class="wolai" href="https://www.wolai.com/newnan/mLB6aqsvwTLxu3DCboQt7b" aria-label="牛腩小镇的 wolai 主页">
-        <svg aria-hidden="true"><use href="#brand"/></svg>wolai
-      </a>
-      <a href="#top" class="breadcrumb">
-        <span class="town-icon" aria-hidden="true"></span>
-        <span class="truncate">秋鹿市 | Qiulu City | 林深时见鹿，秋至而知归</span>
-      </a>
-      <nav class="actions" aria-label="文档工具">
-        <button id="present" type="button" aria-label="演示模式" title="演示秋鹿掠影">
-          <svg aria-hidden="true"><use href="#projector"/></svg><span>演示模式</span>
-        </button>
-        <button id="search" type="button" aria-label="搜索" title="搜索秋鹿数据库 (Ctrl / ⌘ K)">
-          <svg aria-hidden="true"><use href="#glass"/></svg><span>搜索</span>
-        </button>
-        <button id="share-link" type="button" aria-label="分享" title="复制页面链接">
-          <svg aria-hidden="true"><use href="#share"/></svg><span>分享</span>
-        </button>
-        <a href="https://www.newnan.city/" aria-label="牛腩门户" title="牛腩门户">
-          <svg aria-hidden="true"><use href="#external"/></svg><span>牛腩门户</span>
-        </a>
-      </nav>
+      <div class="wrap toolbar-row">
+        <a href="#top" class="wordmark" aria-label="秋鹿市首页"><img class="emblem" src="images/qiulu.svg?v=2" width="37" height="37" alt=""><span>秋鹿市</span></a>
+        <nav class="primary" aria-label="主导航">
+          <a href="#top" aria-current="page">城市总览</a>
+          <a href="#history">秋鹿纪事</a>
+          <a href="#members">成员介绍</a>
+          <a href="#regions">区域介绍</a>
+          <a href="#rail">轨道交通</a>
+          <details class="guide-menu">
+            <summary>资料库<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div class="dropdown">
+              <a href="#quick-title">全部资料</a>
+              <a href="#shop">云廊货牌</a>
+              <a href="#banks">银行网点</a>
+              <a href="#issues">秋鹿月刊</a>
+              <a href="#joinus">加入秋鹿</a>
+            </div>
+          </details>
+        </nav>
+        <nav class="tool-nav" aria-label="秋鹿工具">
+          <a href="#atlas" aria-label="秋鹿地图" title="秋鹿地图 · 电子地图与实测坐标"><svg class="tool-mark" aria-hidden="true"><use href="#mark-atlas"/></svg><span><span>秋鹿</span>地图</span></a>
+          <a href="#railway" aria-label="秋鹿铁道" title="秋鹿铁道 · 轨道线网编辑器"><svg class="tool-mark" aria-hidden="true"><use href="#mark-railway"/></svg><span><span>秋鹿</span>铁道</span></a>
+        </nav>
+        <div class="actions">
+          <button type="button" id="search" title="搜索秋鹿数据库 (Ctrl / ⌘ K)" aria-label="搜索">
+            <svg aria-hidden="true"><use href="#glass"/></svg><span>搜索资料库</span><kbd>Ctrl K</kbd>
+          </button>
+          <div class="theme-picker">
+            <button type="button" class="round" id="theme" aria-label="网页配色" aria-expanded="false" aria-haspopup="menu" aria-controls="theme-menu">
+              <svg aria-hidden="true"><use href="#monitor"/></svg>
+            </button>
+            <div id="theme-menu" role="menu" aria-label="网页配色" hidden>
+              <div class="theme-heading" aria-hidden="true">网页配色</div>
+              <button type="button" role="menuitemradio" data-mode="system" aria-checked="true" tabindex="-1">
+                <i aria-hidden="true"></i>跟随系统<svg aria-hidden="true"><use href="#check"/></svg>
+              </button>
+              <button type="button" role="menuitemradio" data-mode="light" aria-checked="false" tabindex="-1">
+                <i aria-hidden="true"></i>日间模式<svg aria-hidden="true"><use href="#check"/></svg>
+              </button>
+              <button type="button" role="menuitemradio" data-mode="dark" aria-checked="false" tabindex="-1">
+                <i aria-hidden="true"></i>夜间模式<svg aria-hidden="true"><use href="#check"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="round" id="share-link" aria-label="分享" title="复制页面链接"><svg aria-hidden="true"><use href="#share"/></svg></button>
+          <button type="button" class="round" id="sidebar-toggle" title="全部页面" aria-label="全部页面" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+        </div>
+      </div>
     </header>
 
     <main id="main" tabindex="-1">
       <div id="home">
-        <noscript><p>地图与数据库检索需要启用 JavaScript。城市简介、相册、月刊和入群资料可直接阅读。</p></noscript>
-        <a class="cover" href="images/snow-20261129.webp" data-photo="雪中的秋鹿 · 2026 年 11 月 29 日" aria-label="查看秋鹿市封面原图">
-          <img src="images/snow-20261129.webp" width="3408" height="2130" alt="雪中的秋鹿，楼层之间开满鲜花" fetchpriority="high">
-        </a>
-        <div class="document">
-          <div class="title-block">
-            <span class="town-icon" aria-hidden="true"></span>
-            <h1>秋鹿市 | Qiulu City<span class="separator"> | </span><span class="motto">林深时见鹿，秋至而知归</span></h1>
-          </div>
+        <script>
+          // Keep lazy home images off the wire while a deep link is loading.
+          if (location.hash && location.hash !== '#top') document.getElementById('home').hidden = true;
+        </script>
+        <noscript>
+          <p>地图与数据库检索需要启用 JavaScript。城市简介、月刊和入群资料可直接阅读。</p>
+          <p id="issues">秋鹿月刊　<a href="issues/2026-12.mp4">2026 年 12 月 · 叮铃，秋鹿见！·冬日篇</a></p>
+          <details class="print-fallback">
+            <summary>2026 年 11 月刊 · 封面与正文 4 页</summary>
+            <img loading="lazy" src="issues/2026-11-cover.webp" alt="秋鹿月刊 2026 年 11 月号 · 有奖问答封面">
+            <img loading="lazy" src="issues/2026-11.webp" alt="第 1 页 · 编者手记">
+            <img loading="lazy" src="issues/2026-11-2.webp" alt="第 2 页 · 维加斯城的红石机器">
+            <img loading="lazy" src="issues/2026-11-3.webp" alt="第 3 页 · 从秋鹿到幻想乡">
+            <img loading="lazy" src="issues/2026-11-4.webp" alt="第 4 页 · 站北的新邻居">
+          </details>
+        </noscript>
+        <section class="hero" aria-labelledby="city-name">
+          <div class="wrap hero-inner">
+            <div class="hero-copy">
+              <div class="designation" lang="en"><i aria-hidden="true"></i>QIULU CITY</div>
+              <h1 id="city-name">秋鹿市</h1>
+              <p>牛腩小镇西南雪原上的现代城镇。<br>我们把 QL1 轨道铺在秋鹿大桥下层，<br>把红石赛马场藏在维加斯城地下。</p>
+              <nav class="hero-actions" aria-label="访问秋鹿">
+                <a href="#atlas" class="btn primary-btn"><svg class="tool-mark" aria-hidden="true"><use href="#mark-atlas"/></svg>打开电子地图</a>
+                <a href="#joinus" class="btn secondary-btn">加入秋鹿<svg aria-hidden="true"><use href="#jump"/></svg></a>
+              </nav>
+            </div>
 
-          <div class="columns">
-            <nav class="quick" aria-labelledby="quick-title">
-              <h2 id="quick-title">快速导航</h2>
-              <div class="shortcuts">
-                <a href="#joinus"><span aria-hidden="true">🔥</span> 加入秋鹿市</a>
-                <a href="#atlas">秋鹿地图</a>
-                <a href="#history">查阅纪事</a>
-                <a href="#read-walk">老城散步</a>
-                <a href="#read-halls">巡丘双馆</a>
-                <a href="#news">秋鹿近况</a>
-                <a href="#whyus">四区导览</a>
-                <a href="#rail">轨交线路</a>
-                <a href="#shop">查询货价</a>
-                <a href="#gallery">秋鹿掠影</a>
+            <figure class="model" aria-label="秋鹿主城三维模型">
+              <div class="model-plane">
+                <img id="model-poster" draggable="false" src="images/city-preview.webp" alt="从东北看秋鹿主城，红色的秋鹿大桥横跨铁路线与月海高楼之间" width="1080" height="576" loading="lazy" fetchpriority="high" decoding="async">
+                <canvas id="city-model" hidden tabindex="0" aria-label="秋鹿主城三维模型，左键旋转，右键或按住 Shift 拖动平移，滚轮缩放，双击或按 Home 键复位"></canvas>
+                <div class="annotations" aria-label="从图上查看地点"></div>
               </div>
-            </nav>
-
-            <nav class="portal" aria-labelledby="portal-title">
-              <h2 id="portal-title">牛腩链接</h2>
-              <a href="https://www.newnan.city/">牛腩小镇官网</a>
-              <a href="https://skin.newnan.city/">牛腩小镇皮肤站</a>
-              <a href="https://newnan.city/#map">牛腩世界地图</a>
-              <a href="https://qun.qq.com/qqweb/qunpro/share?_wv=3&amp;_wwv=128&amp;appChannel=share&amp;inviteCode=CdEFH&amp;appChannel=share&amp;businessType=9&amp;from=181074&amp;biz=ka&amp;shareSource=5">牛腩小镇 QQ 频道</a>
-              <a href="https://github.com/NewNanCity">NewNanCity GitHub</a>
-              <a href="https://space.bilibili.com/528956334">牛腩小镇 B 站</a>
-            </nav>
-
-            <article>
-              <section id="intro" aria-labelledby="intro-title">
-                <h2 id="intro-title">关于秋鹿</h2>
-                <a class="map" href="#atlas">
-                  <img src="images/terrain-1228.webp" width="1536" height="1536" alt="">
-                  <span class="map-label">
-                    <strong>秋鹿电子地图</strong>
-                    <small>查地标、门牌和站台坐标</small>
-                  </span>
-                  <span class="map-button">打开地图 <svg aria-hidden="true"><use href="#chevron"/></svg></span>
-                </a>
-                <nav class="count-links" aria-label="秋鹿数据库速览">
-                  <a href="#history"><strong data-count="events">157</strong> 条纪事</a>
-                  <a href="#atlas"><strong data-count="places">79</strong> 个地点</a>
-                  <a href="#projects"><strong data-count="projects">18</strong> 项工程</a>
-                </nav>
-                <p>秋鹿市坐落在牛腩小镇主世界的西南雪原，南邻幻想乡。城名取自「林深时见鹿」。从 <a href="#place-36">S6 秋鹿站</a>出发，沿着<a href="#place-72">第一座小桥</a>走，能看到<a href="#citizens">五位成员</a>怎样把雪原建成今天的四个区。</p>
-                <aside class="welcome" aria-label="鹿小铃的欢迎词">
-                  <a href="images/xiaoling.webp" data-photo="秋鹿市看板娘 · 鹿小铃">
-                    <img src="images/xiaoling.webp" alt="秋鹿市看板娘鹿小铃" width="64" height="64">
-                  </a>
-                  <div>
-                    <strong>秋鹿市看板娘 · 鹿小铃</strong>
-                    <p>欢迎来秋鹿！我是鹿小铃，叫我小铃就好。<a href="#read-walk">今天想从哪儿开始逛呀？</a></p>
-                  </div>
-                </aside>
-              </section>
-
-              <section id="news" aria-labelledby="news-title">
-                <h2 id="news-title">秋鹿近况</h2>
-                <dl class="news-list">
-                  <div>
-                    <dt><time datetime="2026-12-29">12 月 29 日</time></dt>
-                    <dd><a href="#read-bell"><strong>鹿小铃</strong></a>　中午 12 时起，群聊机器人停止服务和开发。小铃依然是秋鹿的看板娘，城市档案继续更新。</dd>
-                  </div>
-                  <div>
-                    <dt><time datetime="2026-12-28">12 月 28 日</time></dt>
-                    <dd><a href="#shop"><strong>云廊商贸</strong></a>　月海大道 3 号的 150 块货牌上有 121 个品名。可以按木种、制品查单价和货架坐标。</dd>
-                  </div>
-                  <div>
-                    <dt><time datetime="2026-12-27">12 月 27 日</time></dt>
-                    <dd><a href="#place-89"><strong>站北宾馆</strong></a>　ovo 在站北一路以北建的宾馆竣工，当天营业。3 至 9 层为客房。</dd>
-                  </div>
-                  <div>
-                    <dt><time datetime="2026-12-27">12 月 27 日</time></dt>
-                    <dd><a href="#project-galleryPrinted"><strong>巡丘艺术馆</strong></a>　南北双馆已建入服务器，外墙与展面还要调整，尚无开馆记录。<a href="#read-halls">看双馆设计</a></dd>
-                  </div>
-                  <div>
-                    <dt><time datetime="2026-12-24">12 月 24 日</time></dt>
-                    <dd><a href="#rail-QL15"><strong>江月有轨</strong></a>　道明建成香杨山站。线路仍在施工，QL3 向这里延伸的工程也已动工。</dd>
-                  </div>
-                </dl>
-                <p class="more"><a href="#history">从 6 月的小桥读到今天的秋鹿 →</a></p>
-              </section>
-
-              <section id="whyus" aria-labelledby="why-title">
-                <h2 id="why-title">四区导览</h2>
-                <ol>
-                  <li id="xiangxue">
-                    <h3>香雪区</h3>
-                    <p>从<a href="#place-40">香雪路站</a>出发，到雪月路 1 号看腩雪雅筑，再去<a href="#place-47">上下腩步行街</a>。上腩路 1 号是冰河咖啡店，逛完可以到下腩路 1 号的<a href="#place-11">秋鹿图书馆</a>翻翻书。</p>
-                  </li>
-                  <li id="yuehai">
-                    <h3>月海区</h3>
-                    <p>沿月海大道看门牌，1 号是秋鹿市政府，2 号是<a href="#exhibition">秋鹿城市建设展览馆</a>，3 号是<a href="#shop">云廊商贸</a>，5 号是月海公共仓库。想去看月海灯塔，沿海印路走到 1 号。</p>
-                  </li>
-                  <li id="hanbao">
-                    <h3>汉堡区</h3>
-                    <p>小彼得堡是这里的建设项目。鹿幻线线路图上已经标出<a href="#place-52">小彼得堡站</a>，车站暂未开放。</p>
-                  </li>
-                  <li id="wanhua">
-                    <h3>湾华区</h3>
-                    <p>S6 以北、迎宾大道以东是湾华区。沿站北一路去看<a href="#place-89">站北宾馆</a>。规划中的<a href="#rail-QL9">湾华线</a>从秋鹿站通往体育馆和滑雪场。</p>
-                  </li>
-                </ol>
-                <p class="more"><a href="#citizens">四区沿革与五位成员 →</a></p>
-              </section>
-
-              <section id="transport" aria-labelledby="transport-title">
-                <h2 id="transport-title">交通指南</h2>
-                <p>乘 <strong>S6 城际</strong>在<strong>秋鹿站</strong>下车。这里原叫香雪站。A 口通往迎宾路，B 口可接冰道。市内的<strong>香雪路站</strong>是另一座车站，可换乘 QL2 和 QL3。</p>
-                <ul class="routes">
-                  <li><strong>QL1 鹿机线</strong>　在秋鹿站出站换乘，下一站行政中心，适合去月海大道。</li>
-                  <li><strong>QL2 鹿幻线</strong>　在秋鹿站站内换乘，经香雪路前往幻想乡的人间之里站。白鹿原是越行站。</li>
-                  <li><strong>QL3 中轴线</strong>　从香雪路往会展中心方向，依次经过维加斯、行政中心。到维加斯城可以试试红石「14 点机」，或去看「赛马大亨」。</li>
-                </ul>
-                <p><a href="images/QLRT.webp" data-photo="秋鹿轨道交通线路图 · 2026 年 12 月 1 日">查看秋鹿轨道交通线路图</a></p>
-                <p class="map-note">上图是 12 月 1 日版，包含规划线路。12 月 23 日江月有轨已删去江月站。请参照<a href="#rail">更新后的五线站序和换乘指南</a>。</p>
-              </section>
-
-              <section id="gallery" aria-labelledby="gallery-title">
-                <div class="gallery-tools" role="group" aria-label="相册工具">
-                  <button type="button" id="grid-view" aria-pressed="true">
-                    <svg aria-hidden="true"><use href="#grid"/></svg>画廊视图
-                  </button>
-                  <button type="button" id="list-view" aria-pressed="false">
-                    <svg aria-hidden="true"><use href="#list"/></svg>列表视图
-                  </button>
-                  <button type="button" id="sort" title="反转图片顺序" aria-pressed="false">排序</button>
-                  <select id="category" aria-label="筛选秋鹿影像">
-                    <option value="">筛选</option>
-                    <option>近照</option>
-                    <option>方案</option>
-                    <option>旧照</option>
-                    <option>交通</option>
-                    <option>建筑</option>
-                    <option>桌游</option>
-                  </select>
-                  <button type="button" id="expand-gallery" title="放大查看" aria-label="放大查看">
-                    <svg aria-hidden="true"><use href="#expand"/></svg>
-                  </button>
+              <figcaption>
+                <span class="model-meta"><span class="compass-label" title="指北针">N<svg class="north" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 1 21 22 12 17 3 22Z"/><path d="M12 6v10l6 3Z" fill="var(--sheet)" stroke="none"/></svg></span><span id="orientation">东北视角</span><span id="gesture">载入模型中</span></span>
+                <div class="model-controls">
+                  <button type="button" id="rotate-left" title="向左转动视角" aria-label="向左转动视角"><svg aria-hidden="true"><use href="#pivot"/></svg></button>
+                  <button type="button" id="rotate-right" title="向右转动视角" aria-label="向右转动视角"><svg aria-hidden="true"><use href="#pivot"/></svg></button>
+                  <button type="button" id="model-home" title="复位视角（Home）" aria-label="复位视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></button>
+                  <button type="button" id="labels" title="隐藏地标" aria-label="显示地标" aria-pressed="true"><svg aria-hidden="true"><use href="#focus-point"/></svg></button>
+                  <a id="model-open" href="images/city-150.webp" aria-haspopup="dialog" aria-label="放大三维模型" title="放大三维模型"><svg aria-hidden="true"><use href="#expand"/></svg></a>
                 </div>
-                <h2 id="gallery-title">秋鹿掠影</h2>
-                <p>从市政厅的合影到双馆的设计，看看秋鹿的变化。选「旧照」可看早期街景和卫星图，「方案」收录艺术馆的设计图。</p>
-                <div class="gallery-items">
-                  <a id="twin" href="images/gallery-halls.jpg" data-photo="巡丘艺术馆 · 双馆鸟瞰（方案图）" data-category="方案 建筑">
-                    <img src="images/gallery-halls.jpg" alt="巡丘艺术馆双馆鸟瞰方案" loading="lazy">
-                    <span aria-hidden="true"><i>🎨</i>双馆鸟瞰<time>方案图</time></span>
-                  </a>
-                  <a id="xunqiu" href="images/xunqiu-20261210.webp" data-photo="巡丘艺术馆早期方案夜景" data-category="方案 建筑">
-                    <img src="images/xunqiu-20261210.webp" alt="巡丘艺术馆夜景，玻璃连廊跨过街道" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>🎨</i>巡丘早期方案<time datetime="2026-12-10">12/10</time></span>
-                  </a>
-                  <a id="snow" href="images/snow-20261129.webp" data-photo="雪中的秋鹿" data-category="近照 建筑">
-                    <img src="images/snow-20261129.webp" alt="雪中的秋鹿，楼层之间开满鲜花" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>❄️</i>雪中的秋鹿<time datetime="2026-11-29">11/29</time></span>
-                  </a>
-                  <a id="exhibition" href="images/exhibition-20261129.webp" data-photo="雪中的城建展览馆" data-category="近照 建筑">
-                    <img src="images/exhibition-20261129.webp" alt="雪中的秋鹿城市建设展览馆和门前的松树" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>🏛️</i>雪中的城建展览馆<time datetime="2026-11-29">11/29</time></span>
-                  </a>
-                  <a id="ql2-photo" href="images/ql2-20261128.webp" data-photo="鹿幻线市政厅合影" data-category="近照 交通">
-                    <img src="images/ql2-20261128.webp" alt="四位玩家在秋鹿市政厅鹿幻线通车海报前合影" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>📷</i>鹿幻线市政厅合影<time datetime="2026-11-28">11/28</time></span>
-                  </a>
-                  <a id="satellite" href="images/PAGE0.webp" data-photo="秋鹿早期卫星图" data-category="旧照">
-                    <img src="images/PAGE0.webp" width="2319" height="1258" alt="秋鹿早期卫星图" loading="lazy">
-                    <span aria-hidden="true"><i>🗺️</i>秋鹿早期卫星图</span>
-                  </a>
-                  <a id="station" href="images/PAGE1.webp" data-photo="城际车站与下山道路" data-category="旧照 交通">
-                    <img src="images/PAGE1.webp" alt="城际车站与下山道路" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>🚉</i>城际车站与下山道路</span>
-                  </a>
-                  <a id="street" href="images/PAGE2.webp" data-photo="腩雪雅筑与街景" data-category="旧照 建筑">
-                    <img src="images/PAGE2.webp" alt="腩雪雅筑与街景" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>🏢</i>腩雪雅筑与街景</span>
-                  </a>
-                  <a id="bridge" href="images/PAGE3.webp" data-photo="公铁大桥与行政中心" data-category="旧照 交通 建筑">
-                    <img src="images/PAGE3.webp" alt="公铁大桥与行政中心" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>🌉</i>公铁大桥与行政中心</span>
-                  </a>
-                  <a id="games" href="images/PAGE4.webp" data-photo="游戏设备与红石电路" data-category="旧照 桌游">
-                    <img src="images/PAGE4.webp" alt="游戏设备与红石电路" width="3408" height="2130" loading="lazy">
-                    <span aria-hidden="true"><i>🎲</i>游戏设备与红石电路</span>
-                  </a>
-                </div>
-              </section>
-
-              <section id="joinus" aria-labelledby="join-title">
-                <h2 id="join-title">加入秋鹿</h2>
-                <p>想来走走，或一起修铁路、搭红石、盖新楼？在 QQ 搜索群号并申请加入，就可以和大家聊聊你的想法。群里也会更新城市规划。</p>
-                <div class="group">
-                  <span>秋鹿市 QQ 群 <strong id="qq-number">1015778548</strong></span>
-                  <button type="button" id="copy-qq"><svg aria-hidden="true"><use href="#copy"/></svg>复制群号</button>
-                </div>
-                <p>秋鹿以现代建筑为主。动工、改建或拆除前，请先在群里说明选址和用途，获批后再施工。建筑本身连同楼顶天线等设施限高 150 格，具体要求请看群公告。</p>
-              </section>
-            </article>
-
-            <nav class="related" aria-labelledby="related-title">
-              <h2 id="related-title">秋鹿数据库</h2>
-              <div class="database-links">
-                <a class="page-link" href="#history"><span aria-hidden="true">📜</span>秋鹿纪事</a>
-                <a class="page-link" href="#atlas"><span aria-hidden="true">🗺️</span>电子地图</a>
-                <a class="page-link" href="#projects"><span aria-hidden="true">🏗️</span>建设沿革</a>
-                <a class="page-link" href="#rail"><span aria-hidden="true">🚇</span>线路与车站</a>
-                <a class="page-link" href="#citizens"><span aria-hidden="true">🏘️</span>区划与成员</a>
-                <a class="page-link" href="#shop"><span aria-hidden="true">🛍️</span>云廊货牌</a>
-                <a class="page-link" href="#read"><span aria-hidden="true">📚</span>专题读本</a>
-              </div>
-              <hr>
-              <h2>图册与资料</h2>
-              <a class="page-link" href="issues/2026-11.pdf" target="_blank" rel="noopener" title="秋鹿月刊 · 2026 年 11 月刊（PDF）"><span aria-hidden="true">📖</span>秋鹿月刊</a>
-              <a class="page-link" href="images/QLRT.webp" data-photo="秋鹿轨道交通线路图"><span aria-hidden="true">🚇</span>轨道交通图</a>
-              <a class="page-link" href="images/BLACKBOARD.webp" data-photo="鹿幻线通车仪式"><span aria-hidden="true">📢</span>鹿幻线通车</a>
-              <a class="page-link" href="images/YUEHAI_INIT.webp" data-photo="星矢 · 秋鹿市月海区欢迎海报"><span aria-hidden="true">🌇</span>月海区海报</a>
-              <hr>
-              <a class="page-link" href="https://www.wolai.com/newnan/26gvpMzTrsoyjtb6L6cQW6"><span aria-hidden="true">🗺️</span>牛腩生存手册</a>
-              <a class="page-link" href="https://www.wolai.com/newnan/qhpNX7R78zzeqX81U9Wcwz"><span aria-hidden="true">🚄</span>牛腩交通百科</a>
-              <a class="page-link" href="https://www.wolai.com/newnan/urQwdPDgeBv6QyTVs2kWFH"><span aria-hidden="true">🗞️</span>牛腩时报</a>
-              <a class="page-link" href="https://www.wolai.com/newnan/777czodMK18Zv6hdy2b8jm"><span aria-hidden="true">📜</span>牛腩法典</a>
-              <a class="page-link" href="https://www.wolai.com/newnan/j2R7FhzBbEfk8p9bRvnmwE"><span aria-hidden="true">🏘️</span>城镇列表</a>
-              <hr>
-              <a class="page-link" href="https://www.wolai.com/newnan/mLB6aqsvwTLxu3DCboQt7b"><span aria-hidden="true">📚</span>牛腩小镇文档</a>
-            </nav>
+              </figcaption>
+            </figure>
+            <a class="arrival" href="#place-36" aria-label="定位 S6 秋鹿站，X 负 6973，Z 5110">
+              <svg aria-hidden="true"><use href="#target"/></svg>
+              <span>S6 秋鹿站</span><b>X −6973</b><b>Z 5110</b>
+            </a>
           </div>
+        </section>
 
-          <footer>
-            <p>资料更新于 <time datetime="2026-12-29T12:00:00+08:00">2026 年 12 月 29 日中午</time> · 秋鹿市 Qiulu City</p>
-            <p>Copyright &copy; <span id="year">2026</span> 秋鹿市 Qiulu City. All rights reserved.</p>
-            <p>原始模板由 <a href="https://html5up.net/">HTML5 UP</a> 提供 · 由 <a href="https://newnan.city">NewNan City</a> 强力驱动</p>
-          </footer>
+        <div class="wrap feed">
+          <section id="news" aria-labelledby="news-title">
+            <header class="section-title">
+              <h2 id="news-title">城市动态</h2>
+              <a href="#history">全部纪事<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </header>
+            <ul class="news-list">
+              <li><a href="#event-bellOffline"><time datetime="2026-12-29"><span class="date-year">2026.</span>12.29</time><span class="topic">社区</span><span>鹿小铃 Bot 停止服务，看板娘形象保留</span></a></li>
+              <li><a href="#shop"><time datetime="2026-12-28"><span class="date-year">2026.</span>12.28</time><span class="topic">商业</span><span>云廊商贸 150 块货牌开放查价与定位</span></a></li>
+              <li><a href="#event-xunqiuRise"><time datetime="2026-12-28"><span class="date-year">2026.</span>12.28</time><span class="topic">轨交</span><span>QL1 行政中心至巡丘段讨论抬升方案</span></a></li>
+              <li><a href="#event-galleryPrinted"><time datetime="2026-12-27"><span class="date-year">2026.</span>12.27</time><span class="topic">工程</span><span>巡丘艺术馆双馆主体建成，展面待调整</span></a></li>
+              <li><a href="#place-89"><time datetime="2026-12-27"><span class="date-year">2026.</span>12.27</time><span class="topic">城建</span><span>站北宾馆竣工营业，三至九层为客房</span></a></li>
+              <li><a href="#rail-QL15"><time datetime="2026-12-24"><span class="date-year">2026.</span>12.24</time><span class="topic">轨交</span><span>江月有轨首站香杨山建成，线路尚未通车</span></a></li>
+            </ul>
+          </section>
+
+          <section id="transport" aria-labelledby="transport-title">
+            <header class="section-title">
+              <h2 id="transport-title">交通指南</h2>
+              <a href="#rail">线路与车站<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </header>
+            <div class="transit-guide">
+              <p>乘 <strong>S6 城际</strong>到<a href="#place-36">秋鹿站</a>下车。A 口通往迎宾路，B 口接冰道。<a href="#place-40">香雪路站</a>是另一座车站，可换乘 QL2 和 QL3。</p>
+              <ul class="routes">
+                <li><a href="#rail-QL1"><strong>QL1</strong>鹿机线</a><span>在秋鹿站出站换乘，下一站是行政中心，可前往月海大道。</span></li>
+                <li><a href="#rail-QL2"><strong>QL2</strong>鹿幻线</a><span>在秋鹿站站内换乘，经香雪路前往幻想乡人间之里，越行白鹿原站。</span></li>
+                <li><a href="#rail-QL3"><strong>QL3</strong>中轴线</a><span>从香雪路出发，经维加斯、行政中心前往会展中心。</span></li>
+              </ul>
+            </div>
+          </section>
         </div>
+
+        <section class="records" id="quick-title" aria-labelledby="related-title">
+          <div class="wrap">
+            <div>
+              <h2 id="related-title">秋鹿数据库</h2>
+              <p>按人名、地名或日期查询。<br>资料截至 <time datetime="2026-12-29">2026.12.29</time>。</p>
+            </div>
+            <nav class="database-links" aria-label="秋鹿数据库">
+              <a href="#history"><strong>秋鹿纪事</strong><small><span data-count="events">157</span> 条记录</small></a>
+              <a href="#atlas"><strong>电子地图</strong><small><span data-count="places">85</span> 个地点</small></a>
+              <a href="#members"><strong>成员介绍</strong><small><span data-count="people">5</span> 位成员</small></a>
+              <a href="#regions"><strong>区域介绍</strong><small><span data-count="regions">4</span> 个区</small></a>
+              <a href="#rail"><strong>轨道交通</strong><small><span data-count="lines">5</span> 条线路</small></a>
+              <a href="#shop"><strong>云廊货牌</strong><small><span data-count="products">121</span> 个品名</small></a>
+              <a href="#banks" title="秋鹿建设银行"><strong>银行网点</strong><small><span data-count="banks">8</span> 处网点</small></a>
+              <a class="extra" href="#issues"><strong>秋鹿月刊</strong><small id="latest-issue">2026 年 12 月</small></a>
+            </nav>
+          </div>
+        </section>
+
+        <section class="guide" aria-labelledby="intro-title">
+          <div class="wrap">
+            <section id="intro" aria-labelledby="intro-title">
+              <div class="overview">
+                <h2 id="intro-title">关于秋鹿</h2>
+                <p>从 <a href="#place-36">S6 秋鹿站</a>向南走，香雪路上还留着<a href="#place-72">建城时的第一座小桥</a>。回到秋鹿站，出站换乘 QL1，下一站就是月海的行政中心。沿线的车站、住宅和商业街，记录着<a href="#members">五位成员</a>的建设历程。</p>
+                <div class="host">
+                  <a href="images/xiaoling.webp" data-photo="秋鹿市看板娘 · 鹿小铃">
+                    <img src="images/xiaoling-preview.webp" alt="查看鹿小铃头像" width="48" height="48" loading="lazy" decoding="async">
+                  </a>
+                  <span><small>秋鹿市看板娘</small>鹿小铃</span>
+                </div>
+              </div>
+              <a class="map" href="#atlas">
+                <img src="images/terrain-preview.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="秋鹿主城地表图">
+                <span class="station-pin"><svg aria-hidden="true"><use href="#pin"/></svg>秋鹿站</span>
+                <span class="map-button"><svg class="tool-mark" aria-hidden="true"><use href="#mark-atlas"/></svg>打开电子地图<svg aria-hidden="true"><use href="#jump"/></svg></span>
+              </a>
+            </section>
+            <section id="whyus" aria-labelledby="why-title">
+              <header class="section-title"><h2 id="why-title">四区导览</h2><a href="#regions">区域介绍<svg aria-hidden="true"><use href="#arrow"/></svg></a></header>
+              <ol>
+                <li id="xiangxue">
+                  <h3><a href="#region-80">香雪区<svg aria-hidden="true"><use href="#jump"/></svg></a></h3>
+                  <p>从<a href="#place-40">香雪路站</a>出发，到雪月路 1 号看腩雪雅筑，再去<a href="#place-47">上下腩步行街</a>。上腩路 1 号是冰河咖啡店，逛完可以到下腩路 1 号的<a href="#place-11">秋鹿图书馆</a>翻翻书。</p>
+                </li>
+                <li id="yuehai">
+                  <h3><a href="#region-81">月海区<svg aria-hidden="true"><use href="#jump"/></svg></a></h3>
+                  <p>沿月海大道看门牌，1 号是秋鹿市政府，2 号是<a href="#place-22">秋鹿城市建设展览馆</a>，3 号是<a href="#shop">云廊商贸</a>，5 号是月海公共仓库。想去看月海灯塔，沿海印路走到 1 号。</p>
+                </li>
+                <li id="hanbao">
+                  <h3><a href="#region-83">汉堡区<svg aria-hidden="true"><use href="#jump"/></svg></a></h3>
+                  <p>小彼得堡是这里的建设项目。鹿幻线的<a href="#place-52">小彼得堡站</a>暂未开放。</p>
+                </li>
+                <li id="wanhua">
+                  <h3><a href="#region-82">湾华区<svg aria-hidden="true"><use href="#jump"/></svg></a></h3>
+                  <p>S6 以北、迎宾大道以东是湾华区。沿站北一路去看<a href="#place-89">站北宾馆</a>。规划中的<a href="#rail-QL9">湾华线</a>从秋鹿站通往体育馆和滑雪场。</p>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </section>
+
+        <section class="wrap residents" aria-labelledby="resident-title">
+          <header class="section-title">
+            <h2 id="resident-title">秋鹿的建设者</h2>
+            <a href="#members">成员介绍<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </header>
+          <nav class="crew" aria-label="成员名录"></nav>
+        </section>
+
+        <section id="joinus" aria-labelledby="join-title">
+          <div class="wrap join-inner">
+            <div>
+              <h2 id="join-title">加入秋鹿</h2>
+              <p>想和我们一起修铁路、搭红石、盖新楼？欢迎来秋鹿市 QQ 群聊聊你的计划。</p>
+              <p>秋鹿以现代建筑为主。动工、改建或拆除前，请在群里说明选址和用途，获批后再施工。建筑与楼顶天线等设施合计限高 150 格，具体要求请看群公告。</p>
+            </div>
+            <div class="group">
+              <div class="qq-contact">
+                <div>
+                  <span>秋鹿市 QQ 群</span>
+                  <div class="qq-id">
+                    <strong id="qq-number">1015778548</strong>
+                    <button class="round" type="button" id="copy-qq" aria-label="复制群号" title="复制群号"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+                  </div>
+                </div>
+                <a class="btn primary-btn" id="join-qq" href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=24a84UFITYpFJ3MsgM0mKHcG88wPI9foGOMOcreKtrD6iyn3VsruhzjmBg1Lo4SD&amp;busi_data=eyJncm91cENvZGUiOiIxMDE1Nzc4NTQ4IiwidG9rZW4iOiI0MjZSTTVzVzFPYURxUytJemRxRDhhcmJ3dS9ZclBFcG5rR2pVVXdOZSttYTlqY05lcXllMkZxNDdXQ1RvTElKIiwidWluIjoiMTA1ODk4OTY0MyJ9&amp;data=BIY1eU84RT1yFQhjqb6No4J1GYJN4mUPuDr4n6vS7JoxldNpfbmvg12DdzMiSIqOq0lh6K666JBNtu0lPWWvWw&amp;svctype=4&amp;tempid=h5_group_info" target="_blank" rel="noopener noreferrer">加入 QQ 群<svg aria-hidden="true"><use href="#jump"/></svg></a>
+              </div>
+              <img class="qq-code" src="images/qq-group.svg" width="170" height="170" loading="lazy" alt="用手机 QQ 扫码加入秋鹿市 QQ 群">
+              <a id="qq-app" hidden>尝试直接打开手机 QQ<svg aria-hidden="true"><use href="#jump"/></svg></a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="wrap">
+            <div class="foot-links">
+              <div class="identity">
+                <a href="#top" class="wordmark"><img class="emblem" src="images/qiulu.svg?v=2" width="37" height="37" alt=""><span>秋鹿市</span></a>
+                <p>NEWNAN　/　QIULU CITY</p>
+              </div>
+              <nav class="related" aria-label="月刊与资料">
+                <h2>月刊与资料</h2>
+                <a href="#issues">秋鹿月刊</a>
+              </nav>
+              <nav class="related" aria-label="牛腩文档">
+                <h2>牛腩文档</h2>
+                <a href="https://www.wolai.com/newnan/26gvpMzTrsoyjtb6L6cQW6">牛腩生存手册</a>
+                <a href="https://www.wolai.com/newnan/qhpNX7R78zzeqX81U9Wcwz">牛腩交通百科</a>
+                <a href="https://www.wolai.com/newnan/urQwdPDgeBv6QyTVs2kWFH">牛腩时报</a>
+                <a href="https://www.wolai.com/newnan/777czodMK18Zv6hdy2b8jm">牛腩法典</a>
+                <a href="https://www.wolai.com/newnan/j2R7FhzBbEfk8p9bRvnmwE">城镇列表</a>
+                <a href="https://www.wolai.com/newnan/mLB6aqsvwTLxu3DCboQt7b">牛腩小镇文档</a>
+              </nav>
+              <nav class="portal" aria-label="牛腩链接">
+                <h2 id="portal-title">牛腩链接</h2>
+                <a href="https://www.newnan.city/">牛腩小镇官网</a>
+                <a href="https://skin.newnan.city/">牛腩小镇皮肤站</a>
+                <a href="https://newnan.city/#map">牛腩世界地图</a>
+                <a href="https://qun.qq.com/qqweb/qunpro/share?_wv=3&amp;_wwv=128&amp;appChannel=share&amp;inviteCode=CdEFH&amp;appChannel=share&amp;businessType=9&amp;from=181074&amp;biz=ka&amp;shareSource=5">牛腩小镇 QQ 频道</a>
+                <a href="https://github.com/NewNanCity">NewNanCity GitHub</a>
+                <a href="https://space.bilibili.com/528956334">牛腩小镇 B 站</a>
+              </nav>
+            </div>
+            <div class="fineprint">
+              <span>© <span id="year">2026</span> 秋鹿市 Qiulu City　·　资料更新于 <time datetime="2026-12-29T12:00:00+08:00">2026 年 12 月 29 日中午</time></span>
+              <span>原始模板 <a href="https://html5up.net/">HTML5 UP</a>　·　<a href="https://newnan.city">NewNan City</a></span>
+            </div>
+          </div>
+        </footer>
       </div>
       <section id="archive" aria-label="秋鹿数据库" hidden></section>
+      <template id="editor-template">
+        <iframe id="railway" class="tool-window" title="秋鹿铁道 · 轨道线网编辑器" src="railway/index.html?v=14"></iframe>
+      </template>
     </main>
   </div>
 
-  <button type="button" id="theme" aria-label="切换到夜间模式" title="切换到夜间模式">
-    <svg aria-hidden="true"><use href="#moon"/></svg>
-  </button>
+<dialog id="search-dialog" aria-label="搜索页面">
+  <div class="search-field">
+    <svg aria-hidden="true"><use href="#glass"/></svg>
+    <input id="query" type="search" placeholder="搜索纪事、地点、线路或商品" aria-label="搜索秋鹿市" autocomplete="off" autofocus>
+    <button type="button" aria-label="关闭搜索"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="search-heading" role="status"></div>
+  <nav id="results" aria-label="搜索结果"></nav>
+</dialog>
 
-  <dialog id="search-dialog" aria-label="搜索页面">
-    <div class="search-field">
-      <svg aria-hidden="true"><use href="#glass"/></svg>
-      <input id="query" type="search" placeholder="搜索纪事、地点、项目、货牌…" aria-label="搜索秋鹿市" autocomplete="off" autofocus>
-      <button type="button" aria-label="关闭搜索"><svg aria-hidden="true"><use href="#close"/></svg></button>
+<dialog id="model-dialog" aria-label="秋鹿主城三维模型">
+  <header>
+    <strong>秋鹿主城</strong>
+    <div class="model-scale">
+      <button id="model-out" type="button" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <output id="model-zoom">100%</output>
+      <button id="model-in" type="button" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
     </div>
-    <nav id="results" aria-label="搜索结果"></nav>
-  </dialog>
+    <button id="model-close" type="button" aria-label="关闭模型" title="关闭（Esc）"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+</dialog>
 
-  <dialog id="viewer" aria-label="图片预览">
-    <button type="button" aria-label="关闭预览" id="dismiss"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <button type="button" aria-label="上一张" id="prev"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-    <img alt="">
-    <button type="button" aria-label="下一张" id="next"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-    <div class="caption">
-      <span id="photo-title" aria-live="polite"></span>
-      <a target="_blank" rel="noopener">查看原图 <svg aria-hidden="true"><use href="#external"/></svg></a>
-    </div>
-  </dialog>
-  <div id="notice" role="status"></div>
+<dialog id="viewer" aria-label="图片预览">
+  <button type="button" aria-label="关闭预览" id="dismiss"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <img alt="">
+  <div class="caption">
+    <span id="photo-title" aria-live="polite"></span>
+    <a target="_blank" rel="noopener">查看原图 <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </div>
+</dialog>
+<div id="notice" role="status"></div>
 </body>
 </html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="#111722">
+  <title>秋鹿铁道 · Qiulu Railway</title>
+  <style>@media (prefers-color-scheme: dark) { svg { fill: #fff } }</style>
+  <path fill-rule="evenodd" d="M28 27 23 22H12L1 11V0L15 14H21V0L30 9V17L40 27H56L66 17V9L75 0V14H81L95 0V11L84 22H73L68 27H72L82 37V66L72 76H66L86 96H71L65 90H31L25 96H10L30 76H24L14 66V37L24 27ZM28 37H68L72 41V54H24V41ZM23 60H36L43 67H30ZM73 60H60L53 67H66ZM43 76L36 83H60L53 76Z"/>
+</svg>

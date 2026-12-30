@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#105849">
+<title>秋鹿电子地图 · QIULU CITY ATLAS</title>
+<link rel="icon" type="image/svg+xml" href="images/atlas.svg">
+<script src="theme.js?v=5"></script>
+<link rel="stylesheet" href="atlas.css?v=4">
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="bld" viewBox="0 0 24 24"><path d="M2 21h20M5 21V4l9-2v19m0-13 5 1v12M8.5 8h1m-1 4h1m-1 4h1"/></symbol>
+<symbol id="path" viewBox="0 0 24 24"><path d="M3 20 8 4m13 16L16 4m-4 0v2m0 4v3m0 4v3"/></symbol>
+<symbol id="metro" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M5 6h14M9 18l-3 4m9-4 3 4M9 14.5h.1m5.8 0h.1"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2.5 5 6-2.5 7 2.5 6-2v16l-6 2-7-2.5-6 2.5zM8.5 2.5v16m7-13.5v16"/></symbol>
+<symbol id="spot" viewBox="0 0 24 24"><path d="M19.5 10C19.5 16 12 22 12 22S4.5 16 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M8 3v18m8-18v18M3 8h18M3 16h18"/></symbol>
+<symbol id="nav" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11.7 11h.6v5m-.6-9h.6v.5h-.6Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+</svg>
+<main id="atlas" aria-label="秋鹿电子地图">
+<canvas id="city" tabindex="0" aria-label="交互地图。方向键平移，加减键缩放，主页键返回城区，斜线键搜索。也可以通过地点列表浏览。"></canvas>
+<aside id="drawer" class="panel" aria-label="地图工具">
+<header>
+<button data-act="home" class="brand" title="返回主城区">
+<img src="images/atlas.svg" width="37" height="37" alt="">
+<span>秋鹿地图<small>QIULU CITY ATLAS</small></span></button>
+<button class="ic" data-act="info" aria-label="数据来源与操作说明" title="地图说明"><svg><use href="#more"/></svg></button>
+<button class="ic" id="fold" data-act="fold" aria-label="收起面板" aria-expanded="true"><svg><use href="#down"/></svg></button>
+</header>
+<div class="search"><svg><use href="#find"/></svg><input type="text" id="query" maxlength="200" autocomplete="off" placeholder="搜地点、日期、线路或 X Z" aria-label="搜索地点、线路或坐标" spellcheck="false" enterkeyhint="search"><kbd>/</kbd><button class="ic" id="erase" data-act="erase" hidden aria-label="清空搜索"><svg><use href="#close"/></svg></button></div>
+<div id="edbar"><a href="index.html#history" target="_parent">纪事</a><a href="index.html#regions" target="_parent">区域介绍</a><a href="index.html#members" target="_parent">成员</a><button data-tab="probe" id="edition">逐块选新</button></div>
+<div id="body">
+<nav id="tabs" aria-label="浏览地图"><button data-tab="layers">图层</button><button data-tab="places">地点</button><button data-tab="rail">轨交</button><button data-tab="probe">实测</button></nav>
+<div id="pane"></div>
+</div>
+</aside>
+<nav class="panel segmented" id="views" aria-label="视图范围"><button data-view="town">主城区</button><button data-view="district">四区全览</button><button data-view="rail">轨交全线</button></nav>
+<button class="panel" id="north" title="正北朝上 · 点击返回主城区" data-act="home" aria-label="正北朝上，返回主城区"><svg width="24" height="39" viewBox="0 0 24 39"><text x="12" y="10" font-size="11" font-weight="800" fill="currentColor" text-anchor="middle">N</text><path d="m12 13-9 22 9-5 9 5Z" fill="#134e42"/><path d="M12 13v17l9 5Z" fill="#d87744"/></svg></button>
+<div id="coordbox"><span id="scale"></span><button id="coords" data-act="coord" title="复制当前坐标"></button></div>
+<button id="south" class="panel" data-id="52" hidden><i></i>小彼得堡 <b>未开放</b><svg><use href="#down"/></svg></button>
+<div id="tools" class="panel" aria-label="缩放工具"><button data-act="plus" aria-label="放大" title="放大">＋</button><button data-act="minus" aria-label="缩小" title="缩小">−</button><button data-act="home" title="返回主城区" aria-label="返回主城区"><svg><use href="#ext"/></svg></button></div>
+<div class="panel segmented" id="basemap"><button data-base="base">街道图</button><button data-base="blocks">区块俯视</button></div>
+<div id="era-label" hidden></div><div id="hover" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="about">
+<div class="head"><h2>关于这张地图</h2><button class="ic" data-act="close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+<div class="info">
+<h3>如何浏览</h3><p>拖动平移，滚轮、双指或双击缩放。点击路面、建筑、车站或区名可查详情。点击空白处读取坐标。搜索框支持 X Z 或 X Y Z，按水平位置定位。用键盘时，按 / 搜索，方向键平移，＋ 和 − 缩放，Esc 返回。</p>
+<h3>秋鹿纪事</h3><p>搜索建筑、旧称或日期可查相关地点。点开地名，点击日期查阅当日纪事。地图收录了勘察到的部分公开门牌、导视牌和出售牌。可在实测中对照两期记录。</p>
+<h3>地表与坐标</h3><p>在“实测”里切换底图与牌文。新图用 12 月 28 日及此前主世界缓存逐块选新。旧图取本地 region，主城以 12 月 10 日为主。坐标和地名按 29 日中午的资料编排。北为 −Z，东为 +X，比例尺以方块为单位。地表为每格最高可见材质的示意，薄雪和杂草作了简化。区块俯视按顶层材质与地形着色，关掉叠加图层可看原貌。</p>
+<h3>道路与建筑</h3><p>建筑按屋面、楼板、外墙或甲板的方块边缘绘制。点开地点可查取样高度和投影格数。门牌和入口按实际位置标注，可能在屋檐以外。楼内店铺另列，站北两栋临街楼暂用方位称呼。南馆西侧 175 格按同期施工图补绘。巡丘艺术馆双馆已实装，展面待调整。岚湾三岛已废案。港务码头原方案作废，项目仍有计划。站北宾馆 12 月 27 日竣工营业。缺少实测坐标的项目可按名称查询进度。建设大厦据指路牌推定，迎宾大道和迎宾路的分段参考命名讨论。虚线车道为桥隧段，点线小路供步行。</p>
+<h3>区级范围</h3><p>皇家鹦鹉号及其东侧、嫦娥江以西的沙洲属香雪区。香杨山至江月路一线以南属汉堡，以北属香雪。维加斯城与整个白鹿原半岛均属香雪，过嫦娥江向东为月海。城际 S6 线以北、迎宾大道以东为湾华。岸线依方块水面和冰面描绘，山段和外围为示意。湾华只标西、南两侧界线，北侧按图幅截取。海岸按 Y=62 地表及站北已建道路描绘，填色边缘不表示市界。水域及留白处未划定。</p>
+<h3>轨道交通</h3><p>以 12 月 1 日《秋鹿轨道交通线路图》及 12 月 5 日资料快照核对地铁站名、编号和状态。按实测双轨中线简绘，重叠段并列错开，Y 表示轨道高度。小彼得堡采用 9 月 26 日站位和实际铺轨，两轨间为站位中心。人间之里为市外接续站。灰色为城际 S6 走向参考。11 月 15 日鹿幻线通车至人间之里。QL3 西延至香杨山一段在建，QL15 香杨山站已在服务器实装，图上只标出已确认的有轨车站，线路尚未通车。QL9 西线仍在讨论。新工程进度截至 12 月 29 日中午，站点标记保留实测位置。线路图与各站实时服务状态可能有差异。</p>
+<p class="small">秋鹿数据库　·　区块勘察 / 位置与牌面　·　资料 / 轨交　·　分区及道路记录</p>
+</div></dialog>
+</main>
+<script src="archive-data.js?v=9"></script>
+<script src="atlas-data.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>
