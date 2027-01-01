@@ -249,7 +249,7 @@ h1#city-name {
 #intro { display: grid; gap: 7%; grid-template-columns: 1fr 1fr; }
 .overview h2 { margin-bottom: 16px; }
 .guide p, .transit-guide p, .routes span, .join-inner p { color: var(--secondary); line-height: 1.9; }
-.guide p a, .transit-guide p a { color: var(--link); }
+.guide p a, .transit-guide p a, .join-inner p a { color: var(--link); }
 .host { margin-top: 23px; display: flex; align-items: center; width: fit-content; font-size: 15px; gap: 13px; font-weight: 550; }
 .host a { display: inline-flex; align-items: center; }
 .host img { border-radius: 3px; cursor: zoom-in; }

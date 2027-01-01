@@ -34,6 +34,7 @@ function parseTerm(word) {
     const [year,month] = token.split(/[-./]/);
     return row => monthOf(row.e) === year + '-' + month.padStart(2,'0');
   }
+  if (/^\d{4}年?$/.test(token)) return row => row.e.date.startsWith(token.slice(0,4));
   if (/^ql\d+$/.test(token)) {
     const code = new RegExp(token + '(?!\\d)');
     return row => code.test(row.text);
@@ -72,7 +73,7 @@ function markTerms(value, words) {
 function timeline(params=new URLSearchParams()) {
   const first = db.events[0].date, last = db.events.at(-1).date;
   const datedPlaces = db.places.filter(p=>db.events.some(e=>e.places.includes(p.id)));
-  show('history', pages.history, '从车站南侧的第一座雪屋，到沿江分布的四个区。选择月份，或按关键词、成员和区域查找记录。', `
+  show('history', pages.history, '从车站南侧的第一座雪屋，到秋鹿市正式建镇。选择月份，或按关键词、成员和区域查找记录。', `
     <div id="collection" class="chronicle">
       <form id="chronicle-search" role="search" aria-label="秋鹿纪事">
         <div class="search-line">
@@ -106,7 +107,7 @@ function timeline(params=new URLSearchParams()) {
   const chart=document.createElement('nav');
   chart.className='month-index';
   chart.setAttribute('aria-label','按月份筛选');
-  chart.innerHTML=joinHTML(['',...months],m=>`<button type="button" data-month="${m}" aria-pressed="false"><b></b><span>${m?Number(m.slice(5))+' 月':'全部'}</span></button>`);
+  chart.innerHTML=joinHTML(['',...months],m=>`<button type="button" data-month="${m}" title="${m?monthLabel(m):'全部月份'}" aria-pressed="false"><b></b><span>${m?Number(m.slice(5))+' 月':'全部'}</span></button>`);
   const title=archive.querySelector('.book-title');
   title.classList.add('chronicle-heading');
   title.append(chart);
@@ -142,7 +143,10 @@ function timeline(params=new URLSearchParams()) {
     toggleMore.firstChild.nodeValue='更多筛选'+(selected.length?' ('+selected.length+')':'')+' ';
     const words=keyword.value.trim().split(/\s+/).filter(Boolean);
     const active=values.size-(values.has('order')?1:0);
-    $('#hit-count').innerHTML=`<strong>${rows.length}</strong> / ${db.events.length} 条纪事　<span>${monthInput.value?monthInput.value.replace('-',' 年 ')+' 月':'2026 年 6 月 — 12 月'}</span>`;
+    const limits = values.has('from') || values.has('to')
+      ? dateLabel(values.get('from') || first) + ' — ' + dateLabel(values.get('to') || last)
+      : monthLabel(months[0]) + ' — ' + monthLabel(months.at(-1));
+    $('#hit-count').innerHTML=`<strong>${rows.length}</strong> / ${db.events.length} 条纪事　<span>${monthInput.value ? monthLabel(monthInput.value) : limits}</span>`;
     const project=db.projects.find(p=>p.id===values.get('topic')) ||
       (!rows.length && words.length && db.projects.find(p=>!p.events.length &&
         [p.name,...p.aliases].some(a=>normalizeText(a)===normalizeText(keyword.value))));
@@ -160,9 +164,9 @@ function timeline(params=new URLSearchParams()) {
         && (name===activePerson?.name || name===activeRegion?.name ||
           words.some(w=>normalizeText(name).includes(normalizeText(w)) ||
           people.some(p=>p.name===name&&normalizeText(p.player).includes(normalizeText(w)))))));
-      return `${start?`<h2 class="month">${Number(period.slice(5))} 月 <small>${count(period)} 条</small></h2>`:''}
+      return `${start?`<h2 class="month">${monthLabel(period)} <small>${count(period)} 条</small></h2>`:''}
         <article class="moment">
-          <div><time datetime="${e.date}">${dateLabel(e.date)}</time><button type="button" data-category="${e.category}">${e.category}</button></div>
+          <div><time datetime="${e.date}">${e.date.slice(5).replace('-', ' / ')}</time><button type="button" data-category="${e.category}">${e.category}</button></div>
           <div><h3><a href="${recordRoute(e,values)}">${markTerms(e.title,words)}</a></h3>
           <p>${markTerms(e.text,words)}</p>${refs.length?`<small>名录关联　${refs.join(' · ')}</small>`:''}</div>
           ${crosslinks(e.places)}
@@ -206,12 +210,13 @@ function detail(key,params) {
   const links=adjacent.map(({e:other})=>`<a href="${recordRoute(other,params)}"><time datetime="${other.date}">${dateLabel(other.date)}</time>${other.title}</a>`).join('');
   const {people,regions}=chronicle.find(row=>row.e===e);
   const back=historyRoute(params);
-  show('history', e.title, `2026 年 ${Number(e.date.slice(5, 7))} 月 ${Number(e.date.slice(-2))} 日　·　${e.category}`,
+  show('history', e.title, `${monthLabel(monthOf(e))} ${Number(e.date.slice(-2))} 日　·　${e.category}`,
     `<div class="reading">
       <p class="lead">${e.text}</p>${crosslinks(e.places)}${figure(key)}
       <p class="source-note">资料依据　${e.sources.join(' · ')}</p>
       <nav class="further">${people.length||regions.length?'<small>名录关联</small>':''}${joinHTML(people,p=>`<a href="#member-${p.player}">${p.name}</a>`)}
         ${joinHTML(regions,r=>`<a href="#region-${r.id}">${r.name}</a>`)}</nav>
+      ${db.town.some(t=>t.event===key)?`<nav class="further">${joinHTML(db.town.filter(t=>t.event!==key), t=>`<a href="#event-${t.event}">${dateLabel(t.day)} · ${events.get(t.event).title}</a>`)}</nav>`:''}
       ${visitLinks(key)}
       ${links?`<h2>${params.size?'相邻结果':'前后纪事'}</h2><div class="event-list">${links}</div>`:''}
       <a class="more" href="${back}">${params.size?'返回查询结果':'全部纪事'} →</a>

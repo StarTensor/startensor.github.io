@@ -10,17 +10,17 @@
   <link rel="apple-touch-icon" href="images/touch-icon.png?v=2">
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="style.css?v=6">
-  <link rel="stylesheet" href="archive.css?v=9">
-  <script src="archive-data.js?v=9" defer></script>
+  <link rel="stylesheet" href="style.css?v=20270102">
+  <link rel="stylesheet" href="archive.css?v=20270102">
+  <script src="archive-data.js?v=20270102" defer></script>
   <script src="main.js?v=7" defer></script>
-  <script src="model.js" defer></script>
-  <script src="archive.js?v=9" defer></script>
+  <script src="model.js?v=20270102" defer></script>
+  <script src="archive.js?v=20270102" defer></script>
   <script src="reader.js?v=3" defer></script>
-  <script src="chronicle.js" defer></script>
+  <script src="chronicle.js?v=20270102" defer></script>
   <script src="skin-data.js" defer></script>
   <script src="skin.js" defer></script>
-  <script src="directory.js?v=2" defer></script>
+  <script src="directory.js?v=20270102" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -150,7 +150,7 @@
             <div class="hero-copy">
               <div class="designation" lang="en"><i aria-hidden="true"></i>QIULU CITY</div>
               <h1 id="city-name">秋鹿市</h1>
-              <p>牛腩小镇西南雪原上的现代城镇。<br>我们把 QL1 轨道铺在秋鹿大桥下层，<br>把红石赛马场藏在维加斯城地下。</p>
+              <p>牛腩小镇西南雪原上的一星城镇。<br>我们把 QL1 轨道铺在秋鹿大桥下层，<br>把红石赛马场藏在维加斯城地下。</p>
               <nav class="hero-actions" aria-label="访问秋鹿">
                 <a href="#atlas" class="btn primary-btn"><svg class="tool-mark" aria-hidden="true"><use href="#mark-atlas"/></svg>打开电子地图</a>
                 <a href="#joinus" class="btn secondary-btn">加入秋鹿<svg aria-hidden="true"><use href="#jump"/></svg></a>
@@ -159,7 +159,7 @@
 
             <figure class="model" aria-label="秋鹿主城三维模型">
               <div class="model-plane">
-                <img id="model-poster" draggable="false" src="images/city-preview.webp" alt="从东北看秋鹿主城，红色的秋鹿大桥横跨铁路线与月海高楼之间" width="1080" height="576" loading="lazy" fetchpriority="high" decoding="async">
+                <img id="model-poster" draggable="false" src="images/city-preview.webp?v=20270102" alt="从东北看秋鹿主城，红色的秋鹿大桥横跨铁路线与月海高楼之间" width="1080" height="576" loading="lazy" fetchpriority="high" decoding="async">
                 <canvas id="city-model" hidden tabindex="0" aria-label="秋鹿主城三维模型，左键旋转，右键或按住 Shift 拖动平移，滚轮缩放，双击或按 Home 键复位"></canvas>
                 <div class="annotations" aria-label="从图上查看地点"></div>
               </div>
@@ -170,7 +170,7 @@
                   <button type="button" id="rotate-right" title="向右转动视角" aria-label="向右转动视角"><svg aria-hidden="true"><use href="#pivot"/></svg></button>
                   <button type="button" id="model-home" title="复位视角（Home）" aria-label="复位视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></button>
                   <button type="button" id="labels" title="隐藏地标" aria-label="显示地标" aria-pressed="true"><svg aria-hidden="true"><use href="#focus-point"/></svg></button>
-                  <a id="model-open" href="images/city-150.webp" aria-haspopup="dialog" aria-label="放大三维模型" title="放大三维模型"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+                  <a id="model-open" href="images/city-150.webp?v=20270102" aria-haspopup="dialog" aria-label="放大三维模型" title="放大三维模型"><svg aria-hidden="true"><use href="#expand"/></svg></a>
                 </div>
               </figcaption>
             </figure>
@@ -188,12 +188,12 @@
               <a href="#history">全部纪事<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </header>
             <ul class="news-list">
-              <li><a href="#event-bellOffline"><time datetime="2026-12-29"><span class="date-year">2026.</span>12.29</time><span class="topic">社区</span><span>鹿小铃 Bot 停止服务，看板娘形象保留</span></a></li>
-              <li><a href="#shop"><time datetime="2026-12-28"><span class="date-year">2026.</span>12.28</time><span class="topic">商业</span><span>云廊商贸 150 块货牌开放查价与定位</span></a></li>
-              <li><a href="#event-xunqiuRise"><time datetime="2026-12-28"><span class="date-year">2026.</span>12.28</time><span class="topic">轨交</span><span>QL1 行政中心至巡丘段讨论抬升方案</span></a></li>
-              <li><a href="#event-galleryPrinted"><time datetime="2026-12-27"><span class="date-year">2026.</span>12.27</time><span class="topic">工程</span><span>巡丘艺术馆双馆主体建成，展面待调整</span></a></li>
-              <li><a href="#place-89"><time datetime="2026-12-27"><span class="date-year">2026.</span>12.27</time><span class="topic">城建</span><span>站北宾馆竣工营业，三至九层为客房</span></a></li>
-              <li><a href="#rail-QL15"><time datetime="2026-12-24"><span class="date-year">2026.</span>12.24</time><span class="topic">轨交</span><span>江月有轨首站香杨山建成，线路尚未通车</span></a></li>
+              <li><a href="#event-townStatus"><time datetime="2027-01-01"><span class="date-year">2027.</span>01.01</time><span class="topic">制度</span><span>秋鹿市正式建镇，列入牛腩一星城镇名册</span></a></li>
+              <li><a href="#event-hallWork"><time datetime="2027-01-01"><span class="date-year">2027.</span>01.01</time><span class="topic">城建</span><span>潮汐会堂主体收尾，入镇按钮设在会展中心</span></a></li>
+              <li><a href="#rail-QL6"><time datetime="2027-01-01"><span class="date-year">2027.</span>01.01</time><span class="topic">轨交</span><span>元旦版站序新增 QL6 内环线，规划七站成环</span></a></li>
+              <li><a href="#shop"><time datetime="2027-01-01"><span class="date-year">2027.</span>01.01</time><span class="topic">商业</span><span>云廊商贸新增 36 种商品，现可查询 186 块货牌</span></a></li>
+              <li><a href="#event-galleryNow"><time datetime="2027-01-01"><span class="date-year">2027.</span>01.01</time><span class="topic">城建</span><span>巡丘双馆 68 处导视牌已找齐，内装仍在施工</span></a></li>
+              <li><a href="#event-moscowOpen"><time datetime="2026-12-31"><span class="date-year">2026.</span>12.31</time><span class="topic">金融</span><span>莫斯科银行秋鹿分行在建设大厦南侧开业</span></a></li>
             </ul>
           </section>
 
@@ -205,7 +205,7 @@
             <div class="transit-guide">
               <p>乘 <strong>S6 城际</strong>到<a href="#place-36">秋鹿站</a>下车。A 口通往迎宾路，B 口接冰道。<a href="#place-40">香雪路站</a>是另一座车站，可换乘 QL2 和 QL3。</p>
               <ul class="routes">
-                <li><a href="#rail-QL1"><strong>QL1</strong>鹿机线</a><span>在秋鹿站出站换乘，下一站是行政中心，可前往月海大道。</span></li>
+                <li><a href="#rail-QL1"><strong>QL1</strong>鹿机线</a><span>在秋鹿站出站换乘，下一站是行政中心。南闸 D、E 口通云廊商贸。</span></li>
                 <li><a href="#rail-QL2"><strong>QL2</strong>鹿幻线</a><span>在秋鹿站站内换乘，经香雪路前往幻想乡人间之里，越行白鹿原站。</span></li>
                 <li><a href="#rail-QL3"><strong>QL3</strong>中轴线</a><span>从香雪路出发，经维加斯、行政中心前往会展中心。</span></li>
               </ul>
@@ -217,15 +217,15 @@
           <div class="wrap">
             <div>
               <h2 id="related-title">秋鹿数据库</h2>
-              <p>按人名、地名或日期查询。<br>资料截至 <time datetime="2026-12-29">2026.12.29</time>。</p>
+              <p>按人名、地名或日期查询。<br>资料截至 <time datetime="2027-01-02">2027.01.02</time>。</p>
             </div>
             <nav class="database-links" aria-label="秋鹿数据库">
-              <a href="#history"><strong>秋鹿纪事</strong><small><span data-count="events">157</span> 条记录</small></a>
-              <a href="#atlas"><strong>电子地图</strong><small><span data-count="places">85</span> 个地点</small></a>
+              <a href="#history"><strong>秋鹿纪事</strong><small><span data-count="events">192</span> 条记录</small></a>
+              <a href="#atlas"><strong>电子地图</strong><small><span data-count="places">87</span> 个地点</small></a>
               <a href="#members"><strong>成员介绍</strong><small><span data-count="people">5</span> 位成员</small></a>
               <a href="#regions"><strong>区域介绍</strong><small><span data-count="regions">4</span> 个区</small></a>
-              <a href="#rail"><strong>轨道交通</strong><small><span data-count="lines">5</span> 条线路</small></a>
-              <a href="#shop"><strong>云廊货牌</strong><small><span data-count="products">121</span> 个品名</small></a>
+              <a href="#rail"><strong>轨道交通</strong><small><span data-count="lines">6</span> 条线路</small></a>
+              <a href="#shop"><strong>云廊货牌</strong><small><span data-count="products">157</span> 个品名</small></a>
               <a href="#banks" title="秋鹿建设银行"><strong>银行网点</strong><small><span data-count="banks">8</span> 处网点</small></a>
               <a class="extra" href="#issues"><strong>秋鹿月刊</strong><small id="latest-issue">2026 年 12 月</small></a>
             </nav>
@@ -246,7 +246,7 @@
                 </div>
               </div>
               <a class="map" href="#atlas">
-                <img src="images/terrain-preview.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="秋鹿主城地表图">
+                <img src="images/terrain-preview.webp?v=20270102" width="1080" height="1080" loading="lazy" decoding="async" alt="秋鹿主城地表图">
                 <span class="station-pin"><svg aria-hidden="true"><use href="#pin"/></svg>秋鹿站</span>
                 <span class="map-button"><svg class="tool-mark" aria-hidden="true"><use href="#mark-atlas"/></svg>打开电子地图<svg aria-hidden="true"><use href="#jump"/></svg></span>
               </a>
@@ -288,6 +288,7 @@
             <div>
               <h2 id="join-title">加入秋鹿</h2>
               <p>想和我们一起修铁路、搭红石、盖新楼？欢迎来秋鹿市 QQ 群聊聊你的计划。</p>
+              <p>游戏内的<a href="#event-joinButton">入镇按钮</a>在<a href="#atlas?point=-6543,59,5228">秋鹿会展中心</a>，坐标为 −6543、59、5228。请按现场提示操作。</p>
               <p>秋鹿以现代建筑为主。动工、改建或拆除前，请在群里说明选址和用途，获批后再施工。建筑与楼顶天线等设施合计限高 150 格，具体要求请看群公告。</p>
             </div>
             <div class="group">
@@ -338,7 +339,7 @@
               </nav>
             </div>
             <div class="fineprint">
-              <span>© <span id="year">2026</span> 秋鹿市 Qiulu City　·　资料更新于 <time datetime="2026-12-29T12:00:00+08:00">2026 年 12 月 29 日中午</time></span>
+              <span>© <span id="year">2027</span> 秋鹿市 Qiulu City　·　资料更新于 <time datetime="2027-01-02T00:00:00+08:00">2027 年 1 月 2 日零时</time></span>
               <span>原始模板 <a href="https://html5up.net/">HTML5 UP</a>　·　<a href="https://newnan.city">NewNan City</a></span>
             </div>
           </div>

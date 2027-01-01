@@ -13,14 +13,14 @@ const events = new Map(db.events.map(e => [e.id, e]));
 const pages = Object.fromEntries(all('.database-links a:not(.extra)').map(a => [a.hash.slice(1), a.querySelector('strong').textContent]));
 pages.issues = '秋鹿月刊';
 const issueMonths = Object.keys(db.issues).sort().reverse();
-const issueDate = month => month.slice(0, 4) + ' 年 ' + Number(month.slice(5)) + ' 月';
+const monthLabel = month => month.slice(0, 4) + ' 年 ' + Number(month.slice(5)) + ' 月';
 const issueRoute = month => 'issues?month=' + month;
 const issueFormat = issue => issue.pages ? '图文' : '短片';
-$('#latest-issue').textContent = issueDate(issueMonths[0]);
+$('#latest-issue').textContent = monthLabel(issueMonths[0]);
 const sections = { event: 'history', place: 'atlas', member: 'members', region: 'regions', product: 'shop', bank: 'banks' };
 const joinHTML = (items, fn) => items.map(fn).join('');
 const unique = items => [...new Set(items)];
-const dateLabel = day => day.slice(5).replace('-', ' / ');
+const dateLabel = day => day.replaceAll('-', '.');
 const searchText = (...parts) => parts.flat().join(' ').toLowerCase();
 const placeText = p => searchText(p.name, p.alias, p.sub, p.note, p.cat, p.x, p.y, p.z, Object.values(p.ports || {}).flat());
 const projectText = p => searchText(p.name, p.aliases, p.text, p.status, p.group);
@@ -50,18 +50,20 @@ function eventList(records) {
 }
 
 function visitLinks(key) {
-  const project = db.projects.find(p => p.events.includes(key));
-  const line = db.lines.find(l => l.events.includes(key));
+  const projects = db.projects.filter(p => p.events.includes(key));
+  const lines = db.lines.filter(l => l.events.includes(key));
   const offices = db.banks.filter(b => b.event === key || (key === 'renamePlain' && b.id === 'pingyechuan'));
   const month = issueMonths.find(m => db.issues[m].event === key);
   return `<nav class="further">
-    ${project ? `<a href="#history?topic=${project.id}">相关纪事 · ${project.name}</a>` : ''}
-    ${line ? `<a href="#rail-${line.id}">${line.id} · ${line.name}</a>` : ''}
-    ${key === 'cloudSigns' ? '<a href="#shop">查询全部商品</a>' : ''}
+    ${joinHTML(projects, project => `<a href="#history?topic=${project.id}">相关纪事 · ${project.name}</a>`)}
+    ${joinHTML(lines, line => `<a href="#rail-${line.id}">${line.id} · ${line.name}</a>`)}
+    ${['cloudSigns', 'cloudNow'].includes(key) ? '<a href="#shop">查询全部商品</a>' : ''}
     ${joinHTML(offices, b => `<a href="#bank-${b.id}">银行网点 · ${bankName(b)}</a>`)}
-    ${['bankCheck', 'snowJoin'].includes(key) ? '<a href="#banks">银行网点</a>' : ''}
+    ${['townStatus', 'joinButton'].includes(key) ? '<a href="#atlas?point=-6543,59,5228">入镇按钮位置</a><a href="#joinus">加入秋鹿</a>' : ''}
+    ${key === 'kemoCheck' ? '<a href="#bank-kemono">东南（凯莫诺）分行</a>' : ''}
+    ${['bankCheck', 'snowJoin', 'moscowOpen', 'bankFloors'].includes(key) ? '<a href="#banks">银行网点</a>' : ''}
     ${['rail2', 'rail3', 'rail4'].includes(key) ? '<a href="#railway">打开秋鹿铁道</a>' : ''}
-    ${month ? `<a href="#${issueRoute(month)}">秋鹿月刊 · ${issueDate(month)}（${issueFormat(db.issues[month])}）</a>` : ''}
+    ${month ? `<a href="#${issueRoute(month)}">秋鹿月刊 · ${monthLabel(month)}（${issueFormat(db.issues[month])}）</a>` : ''}
   </nav>`;
 }
 
@@ -116,14 +118,16 @@ function railways(key) {
       ${port ? `<a href="#place-${s.point}" class="port" title="查看地图">${port.join('　')}</a>` : ''}
     </div>`;
   });
-  show('rail', pages.rail, '五条线路包含通车段、在建段和规划站。点击有下划线的站名查坐标，点击线路编号换乘。', `
+  const total = new Set(db.lines.flatMap(l => l.stops.map(s => s.name))).size;
+  const planned = line.stops.every(s => s.status === '规划');
+  show('rail', pages.rail, `${db.lines.length} 条线路，${total} 个站点，含在建和规划站。点击站名查坐标，点击线路编号查看换乘线路。`, `
     <nav class="rail-tabs">${joinHTML(db.lines, l => `<a href="#rail-${l.id}" ${l === line ? 'aria-current="page"' : ''}>${badge(l)} ${l.name}</a>`)}</nav>
     <div class="rail-layout" style="--route:${line.color}">
-      <div class="station-list">${stops}</div>
+      <div class="station-list">${stops}${line.loop ? `<p class="return-stop">↳ 回到${line.stops[0].name}站</p>` : ''}</div>
       <div class="rail-info"><h2>${line.id}　${line.name}</h2><p>${line.note}</p>
-        <p class="subtle">坐标依次为 X、Y、Z。${line.id==='QL2'?'白鹿原为越行站，停靠请看游戏内指示。':line.id==='QL15'?'香杨山站已建成，有轨线路尚未通车。':line.id==='QL9'?'线路仍在规划中，站位待定。':'停靠请看游戏内指示。'}</p>
-        <nav class="further"><a href="#atlas?line=${line.id}">在地图上查看 ${line.id} →</a><a href="#history?q=${line.id}">线路纪事 →</a></nav>
-        ${eventList(line.events.map(id => events.get(id)))}
+        <p class="subtle">${planned?'规划线路暂无实测站台坐标。':'坐标依次为 X、Y、Z。'}${planned?'':line.id==='QL2'?'白鹿原为越行站，停靠请看游戏内指示。':line.id==='QL15'?'香杨山站已建成，有轨线路尚未通车。':'停靠请看游戏内指示。'}</p>
+        <nav class="further"><a href="#atlas?line=${line.id}">${planned ? "查看规划说明" : "在地图上查看 " + line.id} →</a><a href="#history?q=${line.id}">线路纪事 →</a></nav>
+        ${eventList(db.events.filter(e => line.events.includes(e.id)).reverse())}
       </div>
     </div>`);
 }
@@ -132,17 +136,20 @@ function railways(key) {
 function productText(p) {
   const dictionary = { Crimson: '绯红', Warped: '诡异', Button: '按钮', Door: '门', Fence: '栅栏', Gate: '门',
     Hyphae: '菌核', Planks: '木板', Pressure: '压力', Plate: '板', Sign: '告示牌', Slab: '台阶',
-    Stairs: '楼梯', Stem: '菌柄', Trapdoor: '活板门' };
+    Stairs: '楼梯', Stem: '菌柄', Trapdoor: '活板门', Fungus: '菌', Wart: '疣', Block: '块' };
   const alias = p.name.split(' ').map(word => dictionary[word] || word).join('').replace('从林', '丛林').replace('压力版', '压力板');
-  return searchText(p.name, alias, alias.replace(/^(绯红|诡异)/, '$1木'));
+  return searchText(p.name, alias, alias.replace(/悬挂式(.+)告示牌/, '$1悬挂告示牌'), alias.replace(/^(绯红|诡异)/, '$1木'));
 }
 
+const stockDate = events.get('cloudNow').date;
+const stockLabel = monthLabel(stockDate.slice(0, 7)) + ' ' + Number(stockDate.slice(-2)) + ' 日';
+const saleSigns = db.products.reduce((sum, p) => sum + p.offers.length, 0);
 const price = value => value.toFixed(2) + ' ₦';
 const lowPrice = p => Math.min(...p.offers.map(o => o[0]));
 function market(key) {
   const product = db.products.find(p => encodeURIComponent(p.name) === key);
   if (product) {
-    show('shop', product.name, '云廊商贸 · 2026 年 12 月 28 日挂牌记录，价格以游戏内货牌为准。', `
+    show('shop', product.name, `云廊商贸 · ${stockLabel}挂牌记录，价格以游戏内货牌为准。`, `
       <div class="reading"><p class="lead"><a href="#place-23">月海大道 3 号</a>　·　${product.offers.length} 块同名货牌</p>
       <div class="price-list">${joinHTML([...product.offers].sort((a,b) => a[0] - b[0]), ([amount, ...xyz]) => `
         <div><strong>${price(amount)}</strong><span><a href="#atlas?point=${xyz.join(',')}" title="在地图定位货牌">${xyz.join('　')} ↗</a></span>
@@ -150,7 +157,7 @@ function market(key) {
       <a class="more" href="#shop">返回全部货牌 →</a></div>`);
     return;
   }
-  show('shop', pages.shop, '月海大道 3 号 · 2026 年 12 月 28 日的 150 块出售牌。同名合并，单价单位为游戏内牛币，库存和售价请到店确认。',
+  show('shop', pages.shop, `月海大道 3 号 · ${stockLabel}的 ${saleSigns} 块出售牌。同名合并，单价单位为游戏内牛币，库存和售价请到店确认。`,
     '<nav class="further"><a href="#place-23">地图上的云廊商贸</a><a href="#history?topic=cloudSigns">从秋鹿商贸到云廊商贸</a></nav><div id="collection"></div>');
   collection('搜货名，如橡木、栅栏、绯红', [['排序', '<option>按品名</option><option>价格从低到高</option><option>价格从高到低</option>']],
     (term, sort) => {
@@ -194,7 +201,7 @@ function bankDirectory(key) {
     <div id="collection"></div>
     <div class="bank-notes">
       <p>影京分行未开业，建设大厦总行的营业状态尚未确认。<a href="#event-bankCheck">查看相关纪事</a></p>
-      <p>市内其他银行　<a href="#place-6">岚雪银行秋鹿办事处 ↗</a></p>
+      <p>市内其他银行　<a href="#place-6">岚雪银行秋鹿办事处 ↗</a>　<a href="#place-100">莫斯科银行秋鹿分行 ↗</a>　<a href="#event-moscowOpen">开业纪事</a></p>
     </div>`);
   collection('搜索网点、地名、旧称或坐标', [
     ['网点类型', choices(['分行', '支行'], '全部类型')],
@@ -226,7 +233,7 @@ function addResult(url, title, detail, body) {
 }
 for (const month of issueMonths) {
   const issue = db.issues[month];
-  const date = issueDate(month);
+  const date = monthLabel(month);
   const name = new Date(month + '-01T12:00:00').toLocaleDateString('zh-CN', {month:'long'});
   const title = issue.title.startsWith(pages.issues) ? issue.title : pages.issues + ' · ' + issue.title;
   addResult(issueRoute(month), title, `${date} · ${issueFormat(issue)}`,
@@ -273,7 +280,7 @@ function magazine(requestedMonth, requestedPage) {
   const film = !issue.pages;
   const picker = `<nav class="issue-picker" aria-label="选择刊期">
     ${joinHTML(issueMonths, m => `<a href="#${issueRoute(m)}" ${m === month ? 'aria-current="page"' : ''}>
-      <time datetime="${m}">${issueDate(m)}</time></a>`)}
+      <time datetime="${m}">${monthLabel(m)}</time></a>`)}
   </nav>`;
   const media = film
     ? `<div class="issue-film">
@@ -299,7 +306,7 @@ function magazine(requestedMonth, requestedPage) {
         </nav>`}
       </div>
     </article>`, picker);
-  document.title = (film ? issue.title + ' | ' : '') + '秋鹿月刊 · ' + issueDate(month) + ' | 秋鹿市';
+  document.title = (film ? issue.title + ' | ' : '') + '秋鹿月刊 · ' + monthLabel(month) + ' | 秋鹿市';
   if (!film) return startReader(month, issue, requestedPage);
   const video = archive.querySelector('video');
   const play = $('.issue-play');
@@ -336,7 +343,7 @@ function showAtlas(place,params) {
   frame.className='atlas-window tool-window';
   frame.title='秋鹿电子地图';
   const args=new URLSearchParams(params);
-  args.set('v','6'); // Refresh the embedded map when its theme or assets change.
+  args.set('v','20270102'); // Refresh the embedded map when its theme or assets change.
   if (places.has(place)) args.set('id',place);
   frame.src='atlas.html'+querySuffix(args);
   archive.replaceChildren(frame);

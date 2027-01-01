@@ -20,7 +20,7 @@
     await new Promise((resolve, reject) => {
       script.onload = resolve;
       script.onerror = reject;
-      script.src = 'images/city-mesh.js';
+      script.src = 'images/city-mesh.js?v=20270102';
       document.head.append(script);
     });
     script.remove();
@@ -174,7 +174,7 @@
     };
   }
 
-  let origin = [-7018,57,5092], size = [492,109,324];
+  let origin = [-7018,57,5092], size = [502,109,324];
   let render, gpu = false, frame = 0, animation = 0, settle = 0;
   const minZoom = .5, maxZoom = 12;
   let yaw = 150, tilt = 26, zoom = 1, center;
@@ -200,7 +200,7 @@
   // Pins use the roof or bridge deck in world coordinates, independent of camera angle.
   const pins = [
     [29,-6705,159,5246], [42,-6811,73,5141], [36,-6973,87,5110],
-    [88,-6659,88,5384], [87,-6646,90,5342]
+    [88,-6659,88,5384], [87,-6646,90,5342], [28,-6546,81,5227]
   ].map(([id,x,y,z]) => {
     const place = window.QIULU.places.find(p => p.id === id);
     const link = document.createElement('a');
@@ -290,7 +290,7 @@
     if (staticOnly) {
       const views = [150,210,330,30];
       yaw = views[(views.indexOf(yaw)+Math.sign(dx)+4)%4];
-      poster.src = el('model-open').href = 'images/city-'+yaw+'.webp';
+      poster.src = el('model-open').href = 'images/city-'+yaw+'.webp?v=20270102';
       poster.alt = '从'+directions[Math.round(yaw/45)]+'看秋鹿主城';
       update();
       return;
@@ -314,7 +314,7 @@
     center = overview();
     zoom = 1;
     if (staticOnly) {
-      poster.src = el('model-open').href = 'images/city-150.webp';
+      poster.src = el('model-open').href = 'images/city-150.webp?v=20270102';
       poster.alt = '从东北看秋鹿主城';
     }
     update();

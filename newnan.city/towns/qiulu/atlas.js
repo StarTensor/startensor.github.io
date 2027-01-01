@@ -25,7 +25,7 @@ let layer={build:true,road:true,metro:true,district:true,grid:false};
 const byCat={'建筑':'build','地标':'build','店铺':'build','道路':'road','行政区':'district','地理':'district','地铁':'metro'};
 const fonts='"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
 const frames={town:[-7064,4983,-6492,5490],district:[-7275,4814,-6467,5764],rail:[-7470,5025,-6450,6170]};
-const terrain={base:'images/terrain-1228.webp',blocks:'images/terrain-1228-blocks.webp',
+const terrain={base:'images/terrain-0101.webp',blocks:'images/terrain-0101-blocks.webp',
  obase:'images/terrain-1210.webp',oblocks:'images/terrain-1210-blocks.webp'};
 const pics={base:new Image(),blocks:new Image(),obase:new Image(),oblocks:new Image()};
 // 逐块核查、历史牌文、测距。这里的外部字符串一律按文本插入。
@@ -36,7 +36,7 @@ const escAtlas=v=>String(v??'').replace(/[<>&"']/g,m=>({'<':'&lt;','>':'&gt;','&
   chronicleLink=(q,caption)=>siteLink('history?q='+encodeURIComponent(q),caption+' ↗'),
   showSign=r=>[r[3],r[4]?'背面 '+r[4]:''].filter(Boolean).join(' · '),
   hasChange=r=>{const o=signmaps[1-period].get(r.slice(0,3).join(','));return !o||r.slice(3).join('|')!==o.slice(3).join('|')},
-  rankTime=tm=>!tm?0:tm>='2026-12-28'?3:tm>='2026-12-26'?2:1;
+  rankTime=tm=>!tm?0:tm>='2027-01-01'?3:tm>='2026-12-29'?2:1;
 function sample(x,z){
  const cx=Math.floor(x/16),cz=Math.floor(z/16),row=datesGrid.get(cx+','+cz);
  return {cx,cz,tm:row?probe.dates[row[2+period]]:'',old:row?probe.dates[row[2]]:'',region:'r.'+Math.floor(cx/32)+'.'+Math.floor(cz/32)+'.mca'};
@@ -49,7 +49,7 @@ function compareButtons(){
  return '<div class="atlas-options"><button data-era="1" aria-pressed="'+!!period+'">逐块选新</button><button data-era="0" aria-pressed="'+!period+'">旧档底图</button></div>';
 }
 function probeLegend(){
- return '<div class="atlas-legend"><span><i></i>28 日</span><span><i></i>26 至 27 日</span><span><i></i>更早</span></div>';
+ return '<div class="atlas-legend"><span><i></i>1 月 1 日</span><span><i></i>12 月 29 至 31 日</span><span><i></i>更早</span></div>';
 }
 function btnToggle(name,title,flag){
  return '<button class="probe-mode" data-probe="'+name+'" aria-pressed="'+flag+'">'+title+'</button>';
@@ -57,13 +57,13 @@ function btnToggle(name,title,flag){
 function probePane(){
  const recent=probe.chunks.filter(r=>rankTime(probe.dates[r[2+period]])===3).length,latest=probe.chunks.reduce((best,r)=>Math.max(best,r[2+period]),0);
  return '<section>'+head('底图时间','<span class="muted">'+probe.chunks.length.toLocaleString()+' 区块</span>')+compareButtons()+
- '<p class="muted">'+(period?'逐块选较新的有效缓存。12 月 28 日样本有 '+recent.toLocaleString()+' 块，最晚 '+probe.dates[latest].slice(11)+'。':'底图和牌面切换到旧档，主城多为 12 月 10 日记录。')+' 地名、区界和建设进度均按 29 日中午。存盘时刻不等于建成时刻。</p>'+
+ '<p class="muted">'+(period?'逐块选较新的有效缓存。1 月 1 日样本有 '+recent.toLocaleString()+' 块，最晚 '+probe.dates[latest].slice(11)+'。':'底图和牌面切换到旧档，主城多为 12 月 10 日记录。')+' 地名、区界和建设进度均截至 2027 年 1 月 2 日零时。存盘时刻不等于建成时刻。</p>'+
  '<div class="atlas-options">'+btnToggle('coverage','缓存日期',coverage)+btnToggle('signs','牌面点位',markSigns)+'</div>'+probeLegend()+'</section>'+
  '<section id="rulerBox">'+head('量两点之间的距离','')+rulerBody()+'</section>'+
- '<section>'+head('逐处核对','')+'<div class="spot-links"><button data-id="87">巡丘双馆 <small>实测 63 块导视牌</small></button><button data-id="89">站北宾馆 <small>从客房找回楼址</small></button><button data-id="23">云廊商贸 <small>150 块出售牌</small></button><button data-id="90">莫米题词 <small>查看两期牌文</small></button></div></section>'+
+ '<section>'+head('逐处核对','')+'<div class="spot-links"><button data-id="87">巡丘双馆 <small>实测 68 块导视牌</small></button><button data-id="89">站北宾馆 <small>从客房找回楼址</small></button><button data-id="23">云廊商贸 <small>186 块出售牌</small></button><button data-id="90">莫米题词 <small>查看两期牌文</small></button></div></section>'+
  '<section>'+head('建筑轮廓','<span class="muted">'+ps.filter(p=>p.cat==='建筑').length+' 条建筑记录</span>')+
  '<p class="muted">点楼体查看取样高度与形状。站北两栋临街楼按方位标注，正式楼名待核。建设大厦的楼名仍据路牌推定。小彼得堡站位东北两组框架的用途待核。</p>'+
- '<div class="spot-links">'+[[93,'西栋 · 面包和药水牌'],[94,'东栋 · 浅绿条纹'],[34,'两个棚摊'],[97,'南北站棚'],[96,'QL15 · 未通车'],[2,'栈道和木台'],[51,'石英、白色混凝土框架'],[37,'地面两座站口']].map(([id,t])=>'<button data-id="'+id+'">'+db[id].name+'<small>'+t+'</small></button>').join('')+'</div></section>'+
+ '<div class="spot-links">'+[[28,'跨年改建'],[99,'江月路 2 号'],[100,'建设大厦以南'],[93,'西栋 · 面包和药水牌'],[94,'东栋 · 浅绿条纹'],[34,'两个棚摊'],[97,'南北站棚'],[96,'QL15 · 未通车'],[2,'栈道和木台'],[51,'石英、白色混凝土框架'],[37,'地面两座站口']].map(([id,t])=>'<button data-id="'+id+'">'+db[id].name+'<small>'+t+'</small></button>').join('')+'</div></section>'+
  '<section><p class="muted">输入 X Z 或 X Y Z 查某块位置，也可以搜牌上的字。这里收录公开门牌、双馆导视牌和云廊货牌。两期记录按位置对照，橙点表示内容变化或仅一期有记录。</p>'+chronicleLink('','浏览秋鹿纪事')+'</section>'
 }
 function signButton(r,t=''){
@@ -105,16 +105,18 @@ function pointExtras(p){
   if (p.cat==='行政区') links.push(siteLink('region-'+p.id,'区域介绍 ↗'));
   if (p.cat==='地铁') for (const code of Object.keys(p.nums)) links.push(siteLink('rail-'+code,code+' 站序 ↗'));
   if (p.id===23) links.push(siteLink('shop','查询云廊货牌 ↗'));
+  if (p.id===28) links.push(siteLink('atlas?point=-6543,59,5228','定位入镇按钮 ↗'));
+  if (p.id===100) links.push(siteLink('event-moscowOpen','分行开业纪事 ↗'));
   if (p.id===89) links.push(siteLink('member-ovoqwq121113','认识 ovo ↗'));
   s='<div class="probe-links">'+links.join('')+'</div>';
  }
  if(p.survey){
-  const {levels:[lo,hi],cells,note}=p.survey;
+  const {levels:[lo,hi],cells,note}=eraShell(p).survey;
   s+='<div class="at-strong">方块取样　Y='+lo+(lo===hi?'':'–'+hi)+' · 投影 '+cells.toLocaleString()+' 格</div><p class="muted">'+note+'</p>';
  }
  if(p.container)s+='<p class="muted">共用'+db[p.container].name+'的楼体，图钉单独标出店铺位置。</p>';
  if([87,88].includes(p.id)){
-  s+='<div class="at-strong">双馆导视牌</div><p class="muted">施工表共 68 块，已核对 63 块。其余 5 处的区块记录早于施工。</p><div class="probe-links"><button data-pair="87,88">量两馆入口距离</button></div>';
+  s+='<div class="at-strong">双馆导视牌</div><p class="muted">元旦逐处核对了施工表上的 68 块导视牌，南馆西侧五处已齐。67 块向东移一格，南馆过街口还向北移一格。</p><div class="probe-links"><button data-pair="87,88">量两馆入口距离</button></div>';
  }
  if(p.cat!=='行政区'){
   s+='<div class="atlas-options"><button data-start="'+p.x+','+p.z+'">从此测距</button>'+btnToggle('coverage','缓存日期',coverage)+'</div>'+signInfo(p)
@@ -318,11 +320,12 @@ const featureStyle=p=>{
  if(p.id===98)return ['#f0efdf','#6a9da5','#225e6f'];
  if(p.id===96)return ['#f3d3df','#b97a92','#a3416c'];
  if([36,37,40,97].includes(p.id))return ['#d4e3e9','#7e9dac','#315668'];
- if([4,5,6,8,9,10,17,18,19,23,27,29,93,94].includes(p.id)||p.cat==='店铺')return ['#f4cfaa','#be8963','#945327'];
+ if([4,5,6,8,9,10,17,18,19,23,27,29,93,94,99,100].includes(p.id)||p.cat==='店铺')return ['#f4cfaa','#be8963','#945327'];
  if([11,14,15,16,20,21,22,24,25,28,87,88].includes(p.id))return ['#bfd8dd','#759ba7','#21596f'];
  return ['#e5dccc','#a29780','#595446'];
 };
 function buildingPoint(p){
+ p=eraShell(p);
  if(p.labelAt)return p.labelAt;
  if(!p.poly||p.id===51)return [p.x,p.z];
  const [x,z,u,v]=extent(p.poly);return [(x+u)/2,(z+v)/2]
@@ -330,11 +333,12 @@ function buildingPoint(p){
 const isHall=p=>p.id===87||p.id===88;
 const shells=ps.filter(p=>p.poly&&!p.sharedWith&&['建筑','店铺','地标','地铁'].includes(p.cat));
 const paired=new Map(ps.filter(p=>p.sharedWith).map(p=>[p.sharedWith,p]));
-const buildingVisible=p=>period||![87,88,89,96].includes(p.id)||picked===p;
+const buildingVisible=p=>period||![87,88,89,96,99,100].includes(p.id)||picked===p;
 const onShell=(p,q)=>q===p||q?.sharedWith===p.id||q?.container===p.id;
-const shapeRings=p=>[p.poly,...(p.parts||[])];
+const eraShell=p=>!period&&p.oldShape?p.oldShape:p;
+const shapeRings=p=>[eraShell(p).poly,...(p.parts||[])];
 function buildingPath(p,dx=0,dy=0){
- const a=path(p.poly,true,dx,dy);
+ const a=path(eraShell(p).poly,true,dx,dy);
  for(const r of [...(p.parts||[]),...(p.holes||[])])a.addPath(path(r,true,dx,dy));
  return a
 }
@@ -350,9 +354,10 @@ function nearestEntrance(p,pt){
 }
 const roadTrace=p=>!period&&p.oldLength?p.p.slice(0,p.oldLength):p.p;
 function roofDetails(p){
- if(!p.roofRuns||k<1.4)return;
+ const roof=eraShell(p);
+ if(!roof.roofRuns||k<1.4)return;
  const a=new Path2D();
- for(const [z,l,r] of p.roofRuns){
+ for(const [z,l,r] of roof.roofRuns){
   const [x,y]=xy(l-.5,z-.5);
   a.rect(x,y,(r-l+1)*k,k)
  }
@@ -585,7 +590,7 @@ function routeLabels(){
   placed[l]=[x,y];if(lines[l])record({line:l},x,y,34,19)
  }
 }
-const prio=[23,17,87,11,89,20,4,19,25,29,18,88,90,91,92,22,7,46,8,26,27,28,1,93,94,2,95,97,98,43,13,16,21,10,12,3,5,24,9,6,14,15,30,31,32,33,34,35,50,51,44];
+const prio=[23,17,87,11,89,99,100,20,4,19,25,29,18,88,90,91,92,22,7,46,8,26,27,28,1,93,94,2,95,97,98,43,13,16,21,10,12,3,5,24,9,6,14,15,30,31,32,33,34,35,50,51,44];
 function poiLabels(important){
  for(let idx=important?0:9;idx<(important?9:prio.length);idx++){
   let p=db[prio[idx]],sel=p===picked||p===hot;
@@ -706,7 +711,7 @@ function layersPane(){
  lineCodes.map(l=>'<button class="ln" data-line="'+l+'">'+tag(l)+lines[l].name+'<span class="sub">'+(l==='QL2'?'含小彼得堡 · ':'')+stops(l).length+' 站</span>'+icon('arr')+'</button>').join('')+
  '<button class="ln" data-id="96">'+tag('QL15')+lines.QL15.name+'<span class="sub">香杨山 · 未通车</span>'+icon('arr')+'</button>'+
  '<div class="key"><span><i class="circle"></i>换乘</span><span><i class="circle through"></i>越行</span><span><i class="circle pending"></i>未开放</span><span>灰线 S6</span></div></section>'+
- '<div class="foot"><span>建设进度　2026.12.29</span><button data-act="info">'+icon('more')+'地图说明</button></div>'
+ '<div class="foot"><span>资料截至　'+records.cutoff.slice(0,10).replaceAll('-','.')+'</span><button data-act="info">'+icon('more')+'地图说明</button></div>'
 }
 function result(p){
  return '<button class="place" data-id="'+p.id+'"><i class="tile" '+(p.color?'style="background:'+p.color+'19;color:'+p.color+'"':'')+'>'+icon(icons[p.cat])+'</i><span>'+p.name+
@@ -719,7 +724,6 @@ function placesPane(){
  '<div class="list">'+rows.map(result).join('')+'</div>';
 }
 function archiveStop(l,n){
- if(l==='QL15' && n==='江月')return '江月（12 月 23 日已删）';
  if(l==='QL15' && n==='香杨山')return '香杨山（已实装）';
  if(l==='QL3' && n==='香杨山')return '香杨山（西延在建）';
  return n
@@ -728,22 +732,28 @@ function railPane(){
  let s='<section>'+head('沿线站点','<button class="link" data-view="rail">查看全线'+icon('arr')+'</button>')+'<p class="muted">实测定位 '+sts.length+' 站，含 1 个市外站。全市轨交由市民共同商定。<a href="index.html#rail" target="_parent">线路与车站</a></p></section>';
  for(let l of lineCodes){
   let ln=lines[l];
-  s+='<section style="--c:'+ln.color+'"><div class="rail-title">'+tag(l)+ln.name+'<button class="link" data-line="'+l+'">'+(focusLine===l?'显示全线':'定位线路')+icon('arr')+'</button></div><p class="muted">'+ln.note+(l==='QL1'?' <a href="index.html#rail-QL1" target="_parent">线路资料</a>':'')+'</p><div class="rail-list">';
+  s+='<section style="--c:'+ln.color+'"><div class="rail-title">'+tag(l)+ln.name+'<button class="link" data-line="'+l+'">'+(focusLine===l?'显示全线':'定位线路')+icon('arr')+'</button></div><p class="muted">'+ln.note+' <a href="index.html#rail-'+l+'" target="_parent">线路资料</a>'+'</p><div class="rail-list">';
   s+=stops(l).map(p=>'<button class="stop" data-id="'+p.id+'"><i class="circle '+(p.id===41?'through':p.id===52?'pending':'')+'"></i><span class="mono">'+p.nums[l]+'</span>'+p.name.replace(/站$/,'')+(p.flag==='换乘'?'<span class="small">换乘 '+[...Object.keys(p.ports)].filter(c=>c!==l).join(' / ')+'</span>':pill(p.flag))+'</button>').join('')+'</div></section>';
  }
- for(const l of ['QL15','QL9']){
-  const m=lines[l],k=l==='QL15'?'tramBuild':'westNine';
-  s+='<section id="planned-'+l+'"><div class="rail-title">'+tag(l)+m.name+'</div><p class="muted">'+m.note+' <a target="_parent" href="index.html#event-'+k+'">查阅纪事</a></p>'+
+ for(const l of Object.keys(lines).filter(l=>!lines[l].p).sort((a,b)=>+a.slice(2)-b.slice(2))){
+  const m=lines[l],k=l==='QL15'?'tramBuild':l==='QL6'?'ringPlan':'cargoEnd';
+  const order=m.order.concat(m.loop?[m.order[0]]:[]).join(' → ');
+  s+='<section id="planned-'+l+'"><div class="rail-title">'+tag(l)+m.name+'<a class="link" target="_parent" href="index.html#rail-'+l+'">站序 ↗</a></div><p class="muted">'+order+'</p><p class="muted">'+m.note+' <a target="_parent" href="index.html#event-'+k+'">查阅纪事</a></p>'+
      stops(l).map(p=>'<div class="rail-list"><button class="stop" data-id="'+p.id+'"><i class="circle pending"></i><span class="mono">'+p.nums[l]+'</span>'+p.name+pill(p.flag)+'</button></div>').join('')+'</section>';
  }
- return s+railUpdates()+'<section><details><summary>12 月 5 日存档 · 其他站名</summary><p class="muted">下列站名取自旧图，坐标未经实测。未建站的站名和线位可能调整。</p>'+Object.entries(lines).map(([l,m])=>[l,m.order.filter(n=>!sts.some(p=>p.name===n+'站'&&p.ports[l]))]).filter(([,v])=>v.length).map(([l,v])=>'<p class="muted">'+tag(l)+' '+lines[l].name+'　'+v.map(n=>archiveStop(l,n)).join('、')+'</p>').join('')+'</details></section>'
+ return s+railUpdates()+'<section><details><summary>2027 年元旦版 · 待定位车站</summary><p class="muted">下列站点暂无实测坐标。规划中的同名站尚不能换乘。</p>'+Object.entries(lines).map(([l,m])=>[l,m.order.filter(n=>!sts.some(p=>p.name===n+'站'&&p.ports[l]))]).filter(([,v])=>v.length).map(([l,v])=>'<p class="muted">'+tag(l)+' '+lines[l].name+'　'+v.map(n=>archiveStop(l,n)).join('、')+'</p>').join('')+'</details></section>'
 }
 function xyTile(x,y,z,l=''){
  let t=coordName(x,y,z),val=[x,y,z].filter(n=>n!=null).join(' ');
  return '<div class="coord"><button class="loc" data-pos="'+x+','+z+'" title="定位到此坐标">'+(l?tag(l):icon('nav'))+'<span class="mono">'+t+'</span></button><button class="ic" data-copy="'+val+'" title="复制坐标" aria-label="复制坐标">'+icon('copy')+'</button></div>'
 }
-function coordData(a,b){
+function coordData(a,b,y=null){
  let x=Math.round(a),z=Math.round(b),d=district(x,z);
+ if(x===-6543 && z===5228 && (y===null || y===59)){
+  return {id:0,x,y:59,z,cat:'坐标',name:'入镇按钮',kind:'秋鹿会展中心',sub:'月海区 · 海印路 5 号',
+   note:'按钮四周有四块「入镇按钮 / 没事勿按」提示牌。请按现场提示操作。',
+   history:records.events.filter(e=>['joinButton','townStatus'].includes(e.id)).reverse()};
+ }
  return {id:0,x,z,cat:'坐标',name:'坐标定位',kind:'方块坐标',sub:(d?d.name+(d.rough?' · 示意范围':''):'未标注区属')+'　区块 '+Math.floor(x/16)+' / '+Math.floor(z/16),note:'区块文件 r.'+Math.floor(x/512)+'.'+Math.floor(z/512)+'.mca'}
 }
 function detail(p){
@@ -755,7 +765,7 @@ function detail(p){
  out+='<p class="text">'+p.note+'</p>';
  if (p.history?.length) {
   out+='<div class="history-links">'+p.history.slice(0,3).map(e=>
-    '<a target="_parent" href="index.html#event-'+e.id+'"><time>'+e.date.slice(5).replace('-','.')+'</time>'+escAtlas(e.title)+' ↗</a>'
+    '<a target="_parent" href="index.html#event-'+e.id+'"><time>'+e.date.replaceAll('-','.')+'</time>'+escAtlas(e.title)+' ↗</a>'
   ).join('')+'</div>';
  }
  if(p.id===85)out+='<div class="milestone"><a target="_parent" href="index.html#event-peninsula">白鹿原街道区划依据 ↗</a></div>';
@@ -771,7 +781,7 @@ function detail(p){
  if(p.id===43)out+='<div class="small" style="margin-top:10px">双面界牌</div>'+xyTile(-6771,75,5317)+xyTile(-6752,75,5317);
  }
  out+=pointExtras(p);
- let sibling=({37:[37,20,21,23,24],87:[87,88,44],88:[87,88,44],89:[89,1,61,36],91:[91,90,23],41:[41,84,67,80],84:[84,80,41,85,83],85:[85,84,81],80:[80,84],81:[81,85],83:[83,84]})[p.id]||([[1,93,94,89],[2,95,72],[4,30,31,32],[5,6],[7,33,34],[17,35,98,71],[18,96],[20,21,37],[28,38],[23,24,37],[52,51],[36,97,62,42],[48,64],[49,43,44],[50,66]]).find(a=>a.includes(p.id));
+ let sibling=({37:[37,20,21,23,24],87:[87,88,44],88:[87,88,44],89:[89,1,61,36],91:[91,90,23],41:[41,99,84,67,80],99:[99,41,67],100:[100,29,37],29:[29,100,22],84:[84,80,41,85,83],85:[85,84,81],80:[80,84],81:[81,85],83:[83,84]})[p.id]||([[1,93,94,89],[2,95,72],[4,30,31,32],[5,6],[7,33,34],[17,35,98,71],[18,96],[20,21,37],[28,38],[23,24,37],[52,51],[36,97,62,42],[48,64],[49,43,44],[50,66]]).find(a=>a.includes(p.id));
  if(sibling)out+='<div class="hint">相关地点</div><div class="filters">'+sibling.filter(i=>i!==p.id).map(i=>'<button data-id="'+i+'">'+db[i].name+'</button>').join('')+'</div>';
  out+='<div class="return"><button class="btn" data-act="refocus">'+icon('nav')+(isD?'全区范围':isR?'整条道路':'定位')+'</button><button class="btn light" data-act="back">返回'+(query.value.trim()?'搜索':({layers:'图层',places:'地点',rail:'站点表',probe:'实测'})[tab])+'</button></div>';
  return out+'</div>'
@@ -782,7 +792,7 @@ function findItems(q){
  results=[];let projectCount=0,a=q.replace(/[−－]/g,'-').replace(/([xzyXYZ])\s*[=：:]?\s*/g,' ').trim().split(/[ ,，/、]+/).map(Number),out='';
  let yy=null;if(a.length===3&&a.every(Number.isFinite))yy=a.splice(1,1)[0];
  if(a.length===2&&a.every(Number.isFinite)){
-  if(a[0]>=-7680&&a[0]<-6144&&a[1]>=4768&&a[1]<6304){db[0]=coordData(...a);if(yy!==null)db[0].y=yy;results.push(db[0])}
+  if(a[0]>=-7680&&a[0]<-6144&&a[1]>=4768&&a[1]<6304){db[0]=coordData(...a,yy);if(yy!==null)db[0].y=yy;results.push(db[0])}
   else out='<p class="text">超出当前底图范围。X 为 −7680 至 −6145，Z 为 4768 至 6303。</p>'
  }else{
  let f=norm(q);
@@ -801,7 +811,7 @@ function findItems(q){
   projectCount++;block.className='milestone';a.textContent=pr.name+' · '+pr.status+' ↗';a.href='index.html#history?topic='+pr.id;a.target='_parent';
   info.textContent=pr.text;block.append(a,info);out+=block.outerHTML;
  }
- if(future.length)out+='<p class="text">12 月 5 日存档站名 · 无实测坐标</p>'+future.map(([l,n])=>'<p class="muted">'+tag(l)+' '+n.map(v=>archiveStop(l,v)).join('、')+'</p>').join('');
+ if(future.length)out+='<p class="text">2027 年元旦版站序 · 无实测坐标</p>'+future.map(([l,n])=>'<p class="muted">'+tag(l)+' '+n.map(v=>archiveStop(l,v)).join('、')+'</p>').join('');
  }}
  out+=signHits(q);
  if(!results.length&&!out)out='<p class="text">未找到匹配地点。试试「月海大道」或「-6994 5660」。</p>';
@@ -863,8 +873,9 @@ function showLine(l){
  if(!lines[l]?.p){
   if(l==='QL15')pick(db[96]);
   else {
-   goTab('rail');focusLine=l;
-   document.getElementById('planned-'+l)?.scrollIntoView({block:'start'});
+   goTab('rail');focusLine=l;render();
+   const planned=document.getElementById('planned-'+l);
+   if(planned)pane.scrollTop+=planned.getBoundingClientRect().top-pane.getBoundingClientRect().top;
   }
   return
  }
@@ -1045,7 +1056,7 @@ function loadView(){
  render();resize();
  if(id&&db[id])pick(db[id]);
  else if(point&&[2,3].includes(point.length)&&point.every(Number.isFinite)&&onMap(point[0],point.at(-1))){
-  const p=coordData(point[0],point.at(-1));
+  const p=coordData(point[0],point.at(-1),point.length===3?point[1]:null);
   if(point.length===3)p.y=point[1];
   const key=point.join(',');
   if(signmaps[period].has(key))selectSign(key);
